@@ -1,0 +1,922 @@
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+
+
+  /* Removed invalid :root2/* and :root.dark2 blocks. Centralized tokens live in :root below. */
+
+  /* Centralized color tokens — change these to theme the whole site */
+  :root {
+    /* Brand */
+    --primary-color: #2563eb; /* blue */
+    --primary-hover: #1d4ed8;
+    --accent-orange: #ff8a00; /* general accent used by buttons & highlights */
+    --accent-orange-strong: #ff6a00;
+
+    /* Semantic */
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+
+    /* Surfaces */
+    --light-bg: #f8fafc;
+    --white: #ffffff;
+    --dark-bg: #1e293b;
+    --dark-card: #334155;
+
+    /* Text */
+    --text-dark: #0f172a; /* default body text */
+    --text-mid: #475569;
+    --text-muted: #64748b;
+    --text-on-light: #1e293b;
+    --text-on-dark: #e9f2f8;
+
+    /* Borders / UI */
+    --border-color: #e2e8f0;
+    --border-weak: #cbd5e1;
+    --border-strong: #334155;
+
+    /* Layout tokens */
+    --border-radius: 8px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  /* Header / layout helpers */
+      --site-header-height: 80px; /* used by mobile aside overlay to anchor beneath header (matches .site-header height) */
+      --main-navigation-height: 48px; /* mobile nav height fallback used for aside padding calculation */
+    /* Additional helpers used by lesson page */
+    --success-strong: #047857;
+    --danger-strong: #dc2626;
+    --purple-start: #8b5cf6;
+    --purple-end: #7c3aed;
+    --teal-start: #06b6d4;
+    --teal-end: #0891b2;
+    --success-bg: #d1fae5;
+    --primary-bg-soft: #eff6ff;
+    /* Icon color used by calendar nav and small inline svgs. Overridden in dark mode. */
+    --calendar-icon-color: var(--text-dark);
+  }
+
+  /* Global Styles */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .bt-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-decoration: none;
+  }
+
+  .bt-primary:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .bt-secondary {
+    background-color: var(--text-gray);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .bt-secondary:hover {
+    background-color: var(--text-gray);
+  }
+
+  .bt-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .bt-link:hover {
+    color: var(--primary-hover);
+  }
+
+  .dark {
+    background-color: var(--background-color);
+    color: var(--text-color);
+  }
+
+  .dark .bt-primary {
+    background-color: var(--primary-color);
+    color: white;
+  }
+
+  .dark .bt-primary:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .dark .bt-secondary {
+    background-color: var(--text-gray);
+    color: white;
+  }
+
+  .dark .bt-secondary:hover {
+    background-color: var(--text-gray);
+  }
+
+  .about-section {
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    /* Light overlay for clean look */
+    backdrop-filter: blur(8px);
+    /* Subtle blur effect */
+  }
+
+  /* Dark-mode overrides for About Us content */
+  .dark .about-section {
+    background: linear-gradient(180deg, rgba(12,18,30,0.6), rgba(16,24,39,0.6));
+    backdrop-filter: blur(6px);
+  }
+
+  .dark .about-welcome {
+    color: var(--text-on-dark) !important;
+  }
+
+  .dark .about-subtitle,
+  .dark .about-title,
+  .dark .about-text {
+    color: rgba(230, 240, 255, 0.95) !important;
+  }
+
+  .dark .content-block img {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .about-welcome {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #1e3a8a;
+    /* Nice dark blue */
+    text-align: center;
+    display: block;
+  }
+
+  .about-subtitle {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    color: #333;
+    text-align: center;
+    display: block;
+  }
+
+  .about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .about-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1e3a8a;
+    /* Nice dark blue */
+    text-align: center;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    color: #333;
+  }
+
+  section {
+    /* Use the header height token so scroll offset matches the actual header */
+    scroll-margin-top: calc(var(--site-header-height) + var(--main-navigation-height));
+  }
+
+  .image-section {
+    display: flex;
+    justify-content: center;
+    /* centers the whole row */
+    align-items: center;
+    flex-wrap: wrap;
+    /* allows wrap if screen is small */
+    gap: 30px;
+    /* space between images */
+    margin: 40px auto;
+    max-width: 1300px;
+    /* keeps layout width consistent */
+    padding: 30px;
+  }
+
+  .image-col {
+    flex: 1 1 30%;
+    /* three columns */
+    max-width: 380px;
+    /* make each image wider */
+    max-width: 420px;
+    height: 300px;
+
+    display: flex;
+    justify-content: center;
+  }
+
+  .image-col img {
+    width: 100%;
+    height: 260px;
+    /* adjust as needed */
+    max-width: 420px;
+    height: 300px;
+
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .image-col img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .logo-marquee {
+    width: 100vw;
+    overflow: hidden;
+    white-space: nowrap;
+    background: rgba(173, 197, 245, 0.3);
+    backdrop-filter: blur(8px);
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .logo-track {
+    display: inline-flex;
+    align-items: center;
+    animation: scroll 20s linear infinite;
+  }
+
+  .logo-track img {
+    width: 80px;
+    height: 80px;
+    margin: 0 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  /* animation that moves the logos to the right */
+  @keyframes scroll {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  /* 🧠 Responsive fix: smaller screens */
+  @media (max-width: 768px) {
+    .logo-track img {
+      width: 40px;
+      height: 40px;
+      margin: 0 10px;
+    }
+  }
+
+  /* Announcement styles */
+  .announcement {
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    border-left: 4px solid;
+    margin: 1rem auto;
+
+    align-items: flex-start;
+    gap: 1rem;
+
+  /* Keep announcement contained and readable */
+  width: 100%;
+  max-width: 900px;
+
+    background: rgba(173, 197, 245, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow);
+  }
+
+  .announcement h1 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+  }
+
+  .announcement.warning {
+    border-left-color: var(--warning-color);
+    background: rgba(254, 243, 199, 0.3);
+    color: #6b4b00;
+  }
+
+  .announcement.info {
+    border-left-color: var(--primary-color);
+    background: rgba(219, 234, 254, 0.3);
+    color: #1e3a8a;
+  }
+
+  .announcement.success {
+    border-left-color: var(--success-color);
+    background: rgba(209, 250, 229, 0.3);
+    color: #065f46;
+  }
+
+  /* Content styling */
+  .announcement-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+
+  .announcement-content h3 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .announcement-date {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 0.35rem;
+  }
+
+  /* Calendar styles */
+  .content-section {
+    width: 100%;
+    background: rgba(173, 197, 245, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow);
+    padding: 2rem 0;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+  }
+
+  /* Flex Layout: Calendar + Events */
+  .calendar-wrapper {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    width: 90%;
+    max-width: 1100px;
+  }
+
+  /* Calendar Box */
+  .calendar-container {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    width: 400px;
+
+  }
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .calendar-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .calendar-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .calendar-nav-btn {
+    background: var(--light-bg);
+    border: none;
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    /* Ensure the nav icon color contrasts on light backgrounds */
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+  }
+
+  .calendar-nav-btn:hover {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  /* Dark mode override: calendar buttons must be dark background with white arrows */
+  .dark .calendar-nav-btn {
+    background: #333333 !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+  }
+
+  .dark .calendar-nav-btn:hover {
+    background: #444444 !important;
+    color: #ffffff !important;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .calendar-day-header {
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-light);
+    background: var(--light-bg);
+    border-radius: 4px;
+  }
+
+  .calendar-day {
+    min-height: 40px;
+    padding: 0.5rem;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+  }
+
+  .calendar-day:hover {
+    background: var(--light-bg);
+    border-color: var(--primary-color);
+  }
+
+  .calendar-day.today {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    font-weight: 700;
+  }
+
+  .calendar-day.has-event {
+    background: #ede9fe;
+    border-color: #7c3aed;
+    color: #7c3aed;
+  }
+
+  .calendar-day.has-event::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    background: #7c3aed;
+    border-radius: 50%;
+  }
+
+  .calendar-day.today.has-event::after {
+    background: white;
+  }
+
+  /* Upcoming Events Box */
+  .calendar-reminders {
+    background: rgba(219, 234, 254, 0.6);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 1.5rem;
+    width: 350px;
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+    max-height: 400px;
+  }
+
+  .reminders-title {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .reminders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .reminder-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+  }
+
+  .notification-badge {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 50%;
+  }
+
+  /* Responsive (mobile screens) */
+  @media (max-width: 768px) {
+    .calendar-wrapper {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .calendar-container,
+    .calendar-reminders {
+      width: 90%;
+    }
+  }
+
+
+  /* .mission-vision {
+    background-color: rgba(173, 197, 245, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 50px 60px;
+    margin: 50px auto;
+    width: 100%;
+    max-width: 1300px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  } */
+  .mission-vision {
+    width: 100vw;
+    max-width: none;
+    margin: 0;
+    padding: 60px 80px;
+    background-color: rgba(173, 197, 245, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+  }
+
+  .content-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    padding: 30px;
+    gap: 50px;
+    /* more spacing between image and text */
+    flex-wrap: wrap;
+  }
+
+  /* alternate layout for second section */
+  .content-block:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .content-block img {
+    width: 35%;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    margin-right: -10px;
+  }
+
+  .content-block:nth-child(even) img {
+    margin-right: 0;
+    margin-left: -10px;
+  }
+
+  .content-block h1 {
+    color: #1e3a8a;
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  .content-block p {
+    line-height: 1.8;
+    color: #333;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* 📱 responsive layout */
+  @media (max-width: 768px) {
+    .content-block {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .content-block img,
+    .content-block div {
+      width: 100%;
+    }
+
+    .mission-vision {
+      width: 95%;
+      padding: 25px;
+    }
+  }
+
+  /* Full background area */
+  .faq-background {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: rgba(173, 197, 245, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 3rem 1rem 2rem;
+    /* top, sides, bottom */
+    min-height: auto;
+    /* ✅ removes forced full height */
+  }
+
+
+  /* Wrapper for FAQ + Get Help side by side */
+  .faq-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+    /* space between FAQ and Help box */
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* FAQ Box */
+  .faq-section {
+    flex: 2;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    color: #0a1a44;
+  }
+
+  .faq-title {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  /* FAQ Items */
+  .faq-item {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    padding: 15px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #0a1a44;
+    transition: color 0.3s;
+  }
+
+  .faq-question:hover {
+    color: #003399;
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 10px 0 20px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .faq-item.active .faq-answer {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+  }
+
+  /* Right side Get Help box */
+  .get-help {
+    flex: 1;
+    background: rgba(219, 234, 254, 0.5);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    backdrop-filter: blur(8px);
+  }
+
+  .get-help h3 {
+    color: #1e3a8a;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .get-help p {
+    color: #1e3a8a;
+    font-size: 1rem;
+  }
+
+  .bt-primary {
+    display: inline-block;
+    background-color: #1e3a8a;
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+
+  .bt-primary:hover {
+    background-color: #002d74;
+  }
+
+  /* Fade-in animation for FAQ answers */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive layout */
+  @media (max-width: 768px) {
+    .faq-wrapper {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .faq-section,
+    .get-help {
+      width: 90%;
+    }
+  }
+
+  .location-container {
+    width: 100%;
+    background-color: rgba(173, 197, 245, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 50px 0;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+  }
+
+  /* Make the map wide */
+  .map-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 500px;
+    margin: 0 auto 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Contact boxes in a row */
+  .contact-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    /* allows wrapping on smaller screens */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .contact-box {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    padding: 25px;
+    width: 350px;
+    color: #0a0a0a;
+    text-align: left;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .contact-box h2 {
+    font-size: 1.5rem;
+    color: #102a6b;
+    margin-bottom: 10px;
+  }
+
+  .contact-box ul li {
+    list-style: none;
+    color: var(--primary-color, #1e3a8a);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .contact-box li a {
+    color: var(--primary-color, #1e3a8a);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* Responsive layout for mobile */
+  @media (max-width: 900px) {
+    .contact-row {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contact-box {
+      width: 90%;
+      text-align: center;
+    }
+  }
+
+
+  /* Footer styles */
+  .site-footer {
+    background: var(--dark-bg);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3px;
+  }
+
+  .footer-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-subtitle {
+    color: #94a3b8;
+    margin-bottom: 1rem;
+  }
+
+  .footer-copyright {
+    font-size: 0.875rem;
+    color: #64748b;
+  }

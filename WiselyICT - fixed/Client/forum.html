@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discussion Forum - ICT Learning System</title>
+  <link rel="preload" as="image" href="assets/icp_campus.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="buttons-and-a-href.css">
+  <link rel="stylesheet" href="Header.css" />
+  <style>
+    /* Page-specific layout and forum styles only. Color tokens are provided by styles.css */
+
+    /* From Uiverse.io by satyamchaudharydev */
+    .login-button {
+      position: relative;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+      padding-block: 0.5rem;
+      padding-inline: 1.25rem;
+      background-color: rgb(16, 113, 240);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  color: #fff;
+      gap: 10px;
+      font-weight: bold;
+  border: 3px solid #ffffff4d;
+      outline: none;
+      overflow: hidden;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .login-button a {
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .login-button:hover {
+      transform: scale(1.05);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .login-button:hover .icon {
+      transform: translate(4px);
+    }
+
+    .login-button:hover::before {
+      animation: shine 1.5s ease-out infinite;
+    }
+
+    .login-button::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100%;
+      background-image: linear-gradient(120deg,
+          rgba(255, 255, 255, 0) 30%,
+          rgba(255, 255, 255, 0.8),
+          rgba(255, 255, 255, 0) 70%);
+      top: 0;
+      left: -100px;
+      opacity: 0.6;
+    }
+
+    @keyframes shine {
+      0% {
+        left: -100px;
+      }
+
+      60% {
+        left: 100%;
+      }
+
+      to {
+        left: 100%;
+      }
+    }
+
+    /* Forum Section - Facebook Style */
+    /* Page background wrapper to give a Facebook-like soft gray site background */
+    .forum-background {
+      background: linear-gradient(180deg, #f0f2f5 0%, #e9eefb 100%);
+      padding: 3rem 0 4rem 0;
+    }
+
+    .forum-section {
+      margin-top: 2rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .forum-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .forum-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .forum-header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .forum-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .new-post-form {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Facebook-style top bar */
+    .forum-topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 1rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+    }
+
+    .fb-toggle-btn {
+      background: #1877f2;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2rem auto;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(24, 119, 242, 0.3);
+    }
+
+    .fb-toggle-btn:hover {
+      background: #166fe5;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
+    }
+
+    .fb-toggle-btn svg {
+      transition: transform 0.3s ease;
+    }
+
+    .fb-toggle-btn.active svg {
+      transform: rotate(180deg);
+    }
+
+    .form-group {
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      background: white;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .post-create-btn {
+      background: #1877f2;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .post-create-btn:hover {
+      background: #166fe5;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .form-select {
+      flex: 0 0 200px;
+    }
+
+    .submit-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .forum-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .forum-post {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .forum-post:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .post-user-info {
+      flex: 1;
+    }
+
+    .post-user-name {
+      font-weight: 600;
+      color: #050505;
+      font-size: 0.95rem;
+    }
+
+    .post-time {
+      color: #65676b;
+      font-size: 0.8rem;
+    }
+
+    .post-content {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #eee;
+    }
+
+    .post-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      color: #65676b;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex: 1;
+      justify-content: center;
+      border: none;
+      background: transparent;
+    }
+
+    .post-action-btn:hover {
+      background: #f0f2f5;
+      color: #667eea;
+    }
+
+    .post-category {
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #f0f2f5;
+      color: #65676b;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-select {
+        flex: 1;
+      }
+    }
+
+    .fb-container {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 500px;
+      margin: 2rem auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2e8f0;
+      display: none;
+    }
+
+    .fb-container.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fb-container h2 {
+      font-family: 'Poppins', sans-serif;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    /* Dark mode overrides for forum page */
+    .dark .forum-background {
+      background: linear-gradient(180deg, #071226 0%, #0b1220 100%);
+    }
+
+    .dark .forum-header {
+      background: linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(124,58,237,0.10) 100%);
+      color: var(--text-on-dark);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+
+    .dark .forum-section,
+    .dark .new-post-form,
+    .dark .forum-post,
+    .dark .forum-topbar,
+    .dark .fb-container,
+    .dark .fb-container.show {
+      background: linear-gradient(180deg, rgba(20,24,31,0.6), rgba(12,16,24,0.6));
+      color: var(--text-on-dark);
+      border-color: rgba(255,255,255,0.04);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+    }
+
+    .dark .post-user-name,
+    .dark .post-content,
+    .dark .post-time,
+    .dark .post-action-btn,
+    .dark .post-category {
+      color: var(--text-on-dark) !important;
+    }
+
+    .dark .form-input,
+    .dark .form-textarea,
+    .dark .form-select {
+      background: rgba(255,255,255,0.03);
+      color: var(--text-on-dark);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .dark .form-input:focus,
+    .dark .form-textarea:focus,
+    .dark .form-select:focus {
+      background: rgba(255,255,255,0.02);
+      border-color: rgba(99,102,241,0.6);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.06);
+    }
+
+    .dark .post-action-btn:hover {
+      background: rgba(255,255,255,0.02);
+      color: var(--primary-color) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="main-container header-flex">
+      <div class="logo-area">
+        <img src="assets/icp_logo.png" alt="" class="logo" />
+        <div class="site-title">
+          <h1>WISELY ICT</h1>
+          <p class="site-subtitle">Learning Management System</p>
+        </div>
+      </div>
+  <!-- From Uiverse.io by satyamchaudharydev -->
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+  <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+  <button class="login-button">
+        <a href="About Us.html">Log out</a>
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path fill-rule="evenodd"
+            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+            clip-rule="evenodd"></path>
+        </svg>
+  </button>
+  </div>
+      <!-- ✅ Burger menu button inside header-flex -->
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <nav class="main-navigation formal-nav">
+    <div class="main-container">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">Dashboard</a></li>
+        <li><a href="lesson.html" class="nav-link">Lessons</a></li>
+        <li><a href="quiz.html" class="nav-link">Quizzes</a></li>
+        <li><a href="forum.html" class="nav-link">Forum</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Forum -->
+  <div class="forum-background">
+    <div class="main-container">
+      <section class="forum-section">
+      <!-- Forum Header -->
+      <div class="forum-header">
+        <h1> Discussion Forum</h1>
+        <p>Connect, share knowledge, and learn together with the community</p>
+        <!-- <div class="forum-stats">
+          <div class="stat-item">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Posts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Comments</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1</span>
+            <span class="stat-label">Members</span>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Facebook-style Create Post -->
+      <div class="forum-topbar">
+        <div class="user-avatar">U</div>
+        <button class="form-input" onclick="focusCreatePost()" style="text-align: left; cursor: pointer;">What's on your mind?</button>
+      </div>
+
+      <!-- New Post Form -->
+      <div class="new-post-form" id="createPostForm" style="display: none;">
+        <form id="new-post-form">
+          <div class="post-header">
+            <div class="user-avatar">U</div>
+            <div class="post-user-info">
+              <div class="post-user-name">You</div>
+              <select id="post-category" class="form-select" style="margin-top: 4px;">
+                <option value="general">📢 General Discussion</option>
+                <option value="homework">📚 Homework Help</option>
+                <option value="programming">💻 Programming</option>
+                <option value="web-dev">🌐 Web Development</option>
+                <option value="career">💼 Career Advice</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="post-title" placeholder="Add a title..." class="form-input"
+              style="margin-bottom: 8px;" />
+            <textarea id="post-content" rows="3" placeholder="What's on your mind?" class="form-textarea"></textarea>
+          </div>
+          <div style="text-align: right;">
+            <button type="submit" class="post-create-btn">Post</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Forum posts will be dynamically added here -->
+      <div id="forum-posts" class="forum-posts"></div>
+
+      <!-- Facebook Page Toggle Button -->
+      <button class="fb-toggle-btn" id="fbToggleBtn" onclick="toggleFacebookSection()">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+        </svg>
+        Follow Us on Facebook
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M7 10l5 5 5-5z"/>
+        </svg>
+      </button>
+      </section>
+    </div>
+  </div>
+
+  <!-- Facebook Page Embed Start -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0">
+  </script>
+
+  <div class="fb-container" id="fbContainer">
+    <h2>Follow Us on Facebook</h2>
+    <div class="fb-page" data-href="https://web.facebook.com/profile.php?id=100042646706161" data-tabs="timeline"
+      data-width="400" data-height="500" data-small-header="false" data-adapt-container-width="true"
+      data-hide-cover="false" data-show-facepile="true">
+      <blockquote cite="https://web.facebook.com/profile.php?id=100042646706161" class="fb-xfbml-parse-ignore">
+        <a href="https://web.facebook.com/profile.php?id=100042646706161">Your Page Name</a>
+      </blockquote>
+    </div>
+  </div>
+  <!-- Facebook Page Embed End -->
+
+
+  <script>
+    const toggleButton = document.querySelector('.menu-toggle');
+    const navList = document.querySelector('.nav-list');
+
+    toggleButton.addEventListener('click', () => {
+      navList.classList.toggle('active');
+    });
+
+    // Toggle Facebook Section
+    function toggleFacebookSection() {
+      const fbContainer = document.getElementById('fbContainer');
+      const fbToggleBtn = document.getElementById('fbToggleBtn');
+      
+      fbContainer.classList.toggle('show');
+      fbToggleBtn.classList.toggle('active');
+      
+      if (fbContainer.classList.contains('show')) {
+        fbContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Forum functionality
+    function focusCreatePost() {
+      document.getElementById('createPostForm').style.display = 'block';
+      document.getElementById('post-content').focus();
+    }
+
+    document.getElementById('new-post-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const title = document.getElementById('post-title').value;
+      const content = document.getElementById('post-content').value;
+      const category = document.getElementById('post-category').value;
+
+      if (title && content) {
+        const forumPosts = document.getElementById('forum-posts');
+        const newPost = document.createElement('div');
+        newPost.className = 'forum-post';
+
+        const categoryIcons = {
+          'general': '📢',
+          'homework': '📚',
+          'programming': '💻',
+          'web-dev': '🌐',
+          'career': '💼'
+        };
+
+        newPost.innerHTML = `
+          <div class="post-header">
+            <div class="user-avatar">U</div>
+            <div class="post-user-info">
+              <div class="post-user-name">You</div>
+              <div class="post-time">Just now · ${categoryIcons[category]} ${category.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}</div>
+            </div>
+          </div>
+          <div class="post-content">
+            <h3 style="font-weight: 600; margin-bottom: 4px;">${title}</h3>
+            <p>${content}</p>
+          </div>
+          <div class="post-actions">
+            <button class="post-action-btn">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+              Like
+            </button>
+            <button class="post-action-btn">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/>
+              </svg>
+              Comment
+            </button>
+            <button class="post-action-btn">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92zM18 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM6 13c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm12 7.02c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+              </svg>
+              Share
+            </button>
+          </div>
+        `;
+
+        forumPosts.insertBefore(newPost, forumPosts.firstChild);
+
+        // Clear form and hide it
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-content').value = '';
+        document.getElementById('post-category').value = 'general';
+        document.getElementById('createPostForm').style.display = 'none';
+      }
+    });
+  </script>
+
+    <script>
+      (function(){
+        const toggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const storageKey = 'wiselyict-theme';
+        function applyTheme(isDark){ if(isDark){ body.classList.add('dark'); toggle.textContent='☀️'; fixLoginButtonText(); } else { body.classList.remove('dark'); toggle.textContent='🌙'; fixLoginButtonText(); }}
+        const saved = localStorage.getItem(storageKey);
+        if(saved !== null) applyTheme(saved === 'dark');
+        else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme(true);
+        function fixLoginButtonText() {
+            const loginBtn = document.querySelector('.login-button');
+            const loginBtnLink = document.querySelector('.login-button a');
+            if (body.classList.contains('dark')) {
+                if (loginBtn) loginBtn.style.color = '#ffffff !important';
+                if (loginBtnLink) loginBtnLink.style.color = '#ffffff !important';
+            }
+        }
+        if(toggle) toggle.addEventListener('click', ()=>{ const isDark = body.classList.toggle('dark'); localStorage.setItem(storageKey, isDark ? 'dark' : 'light'); applyTheme(isDark); });
+      })();
+    </script>
+
+</body>
+
+</html>

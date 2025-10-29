@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quizzes - ICT Learning System</title>
+    <link rel="preload" as="image" href="assets/icp_campus.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="buttons-and-a-href.css">
+    <link rel="stylesheet" href="lesson.css">
+    <link rel="stylesheet" href="Header.css">
+
+</head>
+
+<body>
+    <!-- Quiz Category Sidebar -->
+    <aside class="lessons-aside" id="quizAside">
+        <div class="aside-content-wrapper">
+            <div class="aside-lessons-section">
+                <div class="aside-header">
+                    <h3 class="aside-category-title" id="asideCategoryTitle">Quiz Categories</h3>
+                    <select class="aside-category-select" id="categorySelect">
+                        <option value="fundamentals">ICT Fundamentals</option>
+                        <option value="hardware">Hardware & Software</option>
+                        <option value="programming">Programming</option>
+                        <option value="web-dev">Web Development</option>
+                        <option value="database">Database</option>
+                        <option value="security">Security</option>
+                    </select>
+                </div>
+                
+                <ul class="aside-lesson-list" id="quizList">
+                    <!-- Populated dynamically by JavaScript -->
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <header class="site-header">
+        <div class="main-container header-flex">
+            <div class="logo-area">
+                <img src="assets/icp_logo.png" alt="" class="logo" />
+                <div class="site-title">
+                    <h1>WISELY ICT</h1>
+                    <p class="site-subtitle">Learning Management System</p>
+                </div>
+            </div>
+            <!-- From Uiverse.io by satyamchaudharydev -->
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+            <button class="login-button">
+                <a href="About Us.html">Log out</a>
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+                        clip-rule="evenodd"></path>
+                </svg>
+            </button>
+            </div>
+            <!-- ✅ Burger menu button inside header-flex -->
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <nav class="main-navigation formal-nav">
+        <div class="main-container">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="lesson.html" class="nav-link">Lessons</a></li>
+                <li><a href="quiz.html" class="nav-link">Quizzes</a></li>
+                <li><a href="forum.html" class="nav-link">Forum</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Quizzes Section -->
+        <section class="content-section">
+            <h2 class="section-title">Interactive Quizzes</h2>
+
+            <!-- Quiz 1: ICT Fundamentals -->
+            <div class="quiz-container" data-category="fundamentals">
+                <h3 class="quiz-title">Quiz 1: ICT Fundamentals</h3>
+                <div id="quiz1" class="quiz">
+                    <div class="quiz-question">
+                        <p class="question-text">1. What does ICT stand for?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="a">
+                                Information and Computer Technology
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="b">
+                                Information and Communication Technology
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="c">
+                                Internet and Communication Technology
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. Which of the following is NOT a computer hardware component?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="a">
+                                CPU
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="b">
+                                Operating System
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="c">
+                                RAM
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitQuiz('quiz1', ['b', 'b'])" class="quiz-submit-btn">
+                        Submit Quiz
+                    </button>
+                    <div id="quiz1-result" class="quiz-result hidden"></div>
+                </div>
+            </div>
+
+            <!-- Quiz 2: Web Development -->
+            <div class="quiz-container" data-category="web-dev">
+                <h3 class="quiz-title">Quiz 2: Programming & Web Development</h3>
+                <div id="quiz2" class="quiz">
+                    <div class="quiz-question">
+                        <p class="question-text">1. Which language is primarily used for web page structure?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="a">
+                                CSS
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="b">
+                                HTML
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="c">
+                                JavaScript
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. What does SQL stand for?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q4" value="a">
+                                Structured Query Language
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q4" value="b">
+                                Simple Query Language
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q4" value="c">
+                                Standard Query Language
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitQuiz('quiz2', ['b', 'a'])" class="quiz-submit-btn">
+                        Submit Quiz
+                    </button>
+                    <div id="quiz2-result" class="quiz-result hidden"></div>
+                </div>
+            </div>
+
+            <!-- Quiz 3: Hardware & Software -->
+            <div class="quiz-container" data-category="hardware">
+                <h3 class="quiz-title">Quiz 3: Hardware Components</h3>
+                <div id="quiz3" class="quiz">
+                    <div class="quiz-question">
+                        <p class="question-text">1. What is the brain of the computer?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q5" value="a">
+                                CPU
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q5" value="b">
+                                RAM
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q5" value="c">
+                                Hard Drive
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. What type of memory is volatile?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q6" value="a">
+                                ROM
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q6" value="b">
+                                RAM
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q6" value="c">
+                                SSD
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitQuiz('quiz3', ['a', 'b'])" class="quiz-submit-btn">
+                        Submit Quiz
+                    </button>
+                    <div id="quiz3-result" class="quiz-result hidden"></div>
+                </div>
+            </div>
+
+            <!-- Quiz 4: Programming -->
+            <div class="quiz-container" data-category="programming">
+                <h3 class="quiz-title">Quiz 4: Programming Basics</h3>
+                <div id="quiz4" class="quiz">
+                    <div class="quiz-question">
+                        <p class="question-text">1. Which programming language is known for web development?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q7" value="a">
+                                C++
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q7" value="b">
+                                JavaScript
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q7" value="c">
+                                Assembly
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. What is a variable?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q8" value="a">
+                                A storage location with a name
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q8" value="b">
+                                A type of loop
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q8" value="c">
+                                A function
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitQuiz('quiz4', ['b', 'a'])" class="quiz-submit-btn">
+                        Submit Quiz
+                    </button>
+                    <div id="quiz4-result" class="quiz-result hidden"></div>
+                </div>
+            </div>
+
+            <!-- Quiz 5: Database -->
+            <div class="quiz-container" data-category="database">
+                <h3 class="quiz-title">Quiz 5: Database Management</h3>
+                <div id="quiz5" class="quiz">
+                    <div class="quiz-question">
+                        <p class="question-text">1. What does DBMS stand for?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q9" value="a">
+                                Database Management System
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q9" value="b">
+                                Data Base Management Software
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q9" value="c">
+                                Digital Base Management System
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. Which SQL command is used to retrieve data?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q10" value="a">
+                                GET
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q10" value="b">
+                                SELECT
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q10" value="c">
+                                RETRIEVE
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitQuiz('quiz5', ['a', 'b'])" class="quiz-submit-btn">
+                        Submit Quiz
+                    </button>
+                    <div id="quiz5-result" class="quiz-result hidden"></div>
+                </div>
+            </div>
+
+            <!-- Quiz 6: Security -->
+            <div class="quiz-container" data-category="security">
+                <h3 class="quiz-title">Quiz 6: Cybersecurity Basics</h3>
+                <div id="quiz6" class="quiz">
+                    <div class="quiz-question">
+                        <p class="question-text">1. What is phishing?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q11" value="a">
+                                A type of virus
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q11" value="b">
+                                A social engineering attack
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q11" value="c">
+                                A firewall technique
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. What does HTTPS stand for?</p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q12" value="a">
+                                HyperText Transfer Protocol Secure
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q12" value="b">
+                                High Transfer Protocol System
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q12" value="c">
+                                Hyper Transfer Protection Secure
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitQuiz('quiz6', ['b', 'a'])" class="quiz-submit-btn">
+                        Submit Quiz
+                    </button>
+                    <div id="quiz6-result" class="quiz-result hidden"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navList = document.querySelector('.nav-list');
+
+        toggleButton.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Quiz Category Management
+        const quizAside = document.getElementById('quizAside');
+        const asideCategoryTitle = document.getElementById('asideCategoryTitle');
+        const quizList = document.getElementById('quizList');
+        const categorySelect = document.getElementById('categorySelect');
+        const quizContainers = document.querySelectorAll('.quiz-container');
+
+        // Build quiz data dynamically
+        const quizData = {};
+
+        quizContainers.forEach((container, index) => {
+            const category = container.dataset.category;
+            const title = container.querySelector('.quiz-title')?.textContent.trim();
+
+            if (!quizData[category]) {
+                quizData[category] = [];
+            }
+
+            quizData[category].push({
+                id: `quiz-${category}-${quizData[category].length + 1}`,
+                title: title,
+                container: container
+            });
+        });
+
+        // Populate sidebar with quizzes for a category
+        function populateQuizSidebar(category) {
+            const quizzes = quizData[category] || [];
+            quizList.innerHTML = '';
+
+            const categoryNames = {
+                'fundamentals': 'ICT Fundamentals',
+                'hardware': 'Hardware & Software',
+                'programming': 'Programming',
+                'web-dev': 'Web Development',
+                'database': 'Database',
+                'security': 'Security'
+            };
+            asideCategoryTitle.textContent = categoryNames[category] || category;
+
+            if (quizzes.length === 0) {
+                quizList.innerHTML = '<li style="padding: 1rem; color: #64748b; text-align: center;">No quizzes available</li>';
+                return;
+            }
+
+            quizzes.forEach((quiz, index) => {
+                const li = document.createElement('li');
+                li.className = 'aside-lesson-item';
+                if (index === 0) li.classList.add('active');
+
+                li.innerHTML = `
+                    <a href="#${quiz.id}" class="aside-lesson-link">
+                        <span class="aside-lesson-number">${index + 1}</span>
+                        <span class="aside-lesson-name">${quiz.title}</span>
+                    </a>
+                `;
+
+                li.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Remove active from all
+                    document.querySelectorAll('.aside-lesson-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    // Add active to clicked
+                    this.classList.add('active');
+                    // Scroll to quiz
+                    quiz.container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+
+                quizList.appendChild(li);
+            });
+        }
+
+        // Category Select Handler
+        categorySelect.addEventListener('change', function() {
+            const category = this.value;
+
+            // Filter quiz containers
+            quizContainers.forEach(container => {
+                if (container.dataset.category === category) {
+                    container.style.display = 'block';
+                } else {
+                    container.style.display = 'none';
+                }
+            });
+
+            // Update sidebar
+            populateQuizSidebar(category);
+        });
+
+        // Initialize with first category
+        populateQuizSidebar('fundamentals');
+        categorySelect.value = 'fundamentals';
+
+        // Show only fundamentals quizzes initially
+        quizContainers.forEach(container => {
+            if (container.dataset.category === 'fundamentals') {
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+            }
+        });
+
+
+        // Quiz functionality
+        function submitQuiz(quizId, correctAnswers) {
+            const quiz = document.getElementById(quizId);
+            const questions = quiz.querySelectorAll('.quiz-question');
+            let score = 0;
+            let userAnswers = [];
+
+            // Collect user answers
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector('input[type="radio"]:checked');
+                if (selectedOption) {
+                    userAnswers.push(selectedOption.value);
+                } else {
+                    userAnswers.push(null);
+                }
+            });
+
+            // Check answers and update UI
+            questions.forEach((question, index) => {
+                const options = question.querySelectorAll('.quiz-option');
+                const userAnswer = userAnswers[index];
+                const correctAnswer = correctAnswers[index];
+
+                options.forEach(option => {
+                    const input = option.querySelector('input');
+                    option.classList.remove('selected', 'correct', 'incorrect');
+
+                    if (input.value === correctAnswer) {
+                        option.classList.add('correct');
+                    } else if (input.value === userAnswer && userAnswer !== correctAnswer) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                }
+            });
+
+            // Display results
+            const resultDiv = document.getElementById(quizId + '-result');
+            const percentage = Math.round((score / correctAnswers.length) * 100);
+
+            resultDiv.innerHTML = `
+                <h4>Quiz Results</h4>
+                <p>You scored ${score} out of ${correctAnswers.length} (${percentage}%)</p>
+                <p>${percentage >= 70 ? 'Great job! You passed this quiz.' : 'Keep studying and try again!'}</p>
+            `;
+            resultDiv.classList.remove('hidden');
+            resultDiv.classList.add(percentage >= 70 ? 'success' : 'failed');
+
+            // Disable quiz after submission
+            const inputs = quiz.querySelectorAll('input[type="radio"]');
+            inputs.forEach(input => input.disabled = true);
+
+            const button = quiz.querySelector('button');
+            button.disabled = true;
+            button.textContent = 'Quiz Completed';
+        }
+
+        // Quiz option selection styling
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function () {
+                const input = this.querySelector('input[type="radio"]');
+                if (!input.disabled) {
+                    // Remove selected class from siblings
+                    const siblings = this.parentNode.querySelectorAll('.quiz-option');
+                    siblings.forEach(sibling => sibling.classList.remove('selected'));
+
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    input.checked = true;
+                }
+            });
+        });
+    </script>
+
+        <script>
+                (function(){
+                    const toggle = document.getElementById('theme-toggle');
+                    const body = document.body; const storageKey='wiselyict-theme';
+                    function applyTheme(isDark){ if(isDark){ body.classList.add('dark'); toggle.textContent='☀️'; fixLoginButtonText(); } else { body.classList.remove('dark'); toggle.textContent='🌙'; fixLoginButtonText(); }}
+                    const saved = localStorage.getItem(storageKey);
+                    if(saved !== null) applyTheme(saved === 'dark');
+                    else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme(true);
+                    function fixLoginButtonText() {
+                        const loginBtn = document.querySelector('.login-button');
+                        const loginBtnLink = document.querySelector('.login-button a');
+                        if (body.classList.contains('dark')) {
+                            if (loginBtn) loginBtn.style.color = '#ffffff !important';
+                            if (loginBtnLink) loginBtnLink.style.color = '#ffffff !important';
+                        }
+                    }
+                    if(toggle) toggle.addEventListener('click', ()=>{ const isDark = body.classList.toggle('dark'); localStorage.setItem(storageKey, isDark ? 'dark' : 'light'); applyTheme(isDark); });
+                })();
+        </script>
+        <script>
+            // Force readable select and dropdown text in dark mode
+            (function() {
+                function applyDarkSelect() {
+                    if (!document.body.classList.contains('dark')) return;
+                    
+                    // Category select dropdown
+                    document.querySelectorAll('.aside-category-select').forEach(sel => {
+                        sel.style.background = '#333333';
+                        sel.style.color = '#ffffff';
+                        sel.style.border = '1px solid #555555';
+                    });
+                    
+                    // Dropdown buttons (Resources, etc.)
+                    document.querySelectorAll('.dropdown button').forEach(btn => {
+                        btn.style.background = '#333333';
+                        btn.style.color = '#ffffff';
+                        btn.style.border = '1px solid #555555';
+                        const p = btn.querySelector('p');
+                        if (p) p.style.color = '#ffffff';
+                    });
+                    
+                    // Dropdown content
+                    document.querySelectorAll('.dropdown-content').forEach(content => {
+                        content.style.background = '#2a2a2a';
+                        content.style.border = '1px solid #555555';
+                    });
+                    
+                    document.querySelectorAll('.dropdown-content a').forEach(link => {
+                        link.style.color = '#ffffff';
+                        link.style.background = 'transparent';
+                    });
+                }
+                
+                applyDarkSelect();
+                
+                // Re-apply when theme changes
+                const obs = new MutationObserver(() => {
+                    applyDarkSelect();
+                });
+                obs.observe(document.body, { attributes: true });
+            })();
+        </script>
+
+            <script src="aside-toggle.js"></script>
+
+        </body>
+
+        </html>

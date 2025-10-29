@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="preload" as="image" href="assets/icp_campus.jpg">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('assets/icp_campus.jpg') no-repeat center/cover;
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      width: 350px;
+      padding: 2rem;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: linear-gradient(45deg, #2e66dd, hsl(199, 97%, 58%), #001a53);
+      animation: rotating 4s linear infinite;
+      z-index: 0;
+    }
+
+    .glass {
+      position: relative;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      z-index: 1;
+      color: white;
+    }
+
+    /* Input validation styling */
+    input:invalid {
+      border: 1px solid #ccc !important;
+    }
+
+    input:valid {
+      border: 1px solid #ccc !important;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      margin-bottom: 0;
+      display: none;
+      line-height: 1;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @keyframes rotating {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .floating-label {
+      position: relative;
+      margin-bottom: 0;
+    }
+
+    .floating-label input {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      margin-bottom: 0;
+    }
+
+    .floating-label label {
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      color: #075bf7d5;
+    }
+
+    .floating-label input:focus+label,
+    .floating-label input:not(:placeholder-shown)+label {
+      top: -10px;
+      font-size: 12px;
+      color: #075bf7d5;
+      padding: 5px 6px;
+      z-index: 1;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    button::before,
+    button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      z-index: 0;
+      transition: width 0.3s;
+    }
+
+    button::before {
+      left: 0;
+      background-color: #0fb3ff;
+    }
+
+    button::after {
+      right: 0;
+      background-color: #0a86eb;
+    }
+
+    button:hover::before,
+    button:hover::after {
+      width: 58%;
+    }
+
+    button span a {
+      position: relative;
+      z-index: 2;
+      display: block;
+      text-align: center;
+      background: #04aaddcb;
+      padding: 10px;
+      border-radius: 6px;
+      color: #1e3a8a;
+      font-size: 18px;
+      transition: all 0.3s ease-in;
+      text-decoration: none;
+    }
+
+    button span {
+      position: relative;
+      z-index: 2;
+      display: block;
+      text-align: center;
+      background: #04aaddcb;
+      padding: 10px;
+      border-radius: 6px;
+      color: #1e3a8a;
+      font-size: 18px;
+      transition: all 0.3s ease-in;
+    }
+
+    button:hover span {
+      color: white;
+      transition: 0.5s;
+    }
+
+    p {
+      margin-top: 1rem;
+    }
+
+    a {
+      color: #ffeb3b;
+    }
+
+    /* ✅ Remember Password Section */
+    .remember-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .remember-me input {
+      width: 16px;
+      height: 16px;
+      accent-color: #1e3a8a;
+    }
+
+    .forgot-pass {
+      color: #ffeb3b;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .forgot-pass:hover {
+      color: #ffd000;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="glass">
+      <h1>LOGIN</h1>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <div class="floating-label">
+            <input type="text" id="username" name="username" placeholder=" " />
+            <label for="username">Username</label>
+          </div>
+          <div class="error-message" id="usernameError">Username is required</div>
+        </div>
+
+        <div class="form-group">
+          <div class="floating-label">
+            <input type="password" id="password" name="password" placeholder=" " />
+            <label for="password">Password</label>
+          </div>
+          <div class="error-message" id="passwordError">Password is required</div>
+        </div>
+
+        <!-- ✅ Fixed Remember Password Section -->
+        <div class="remember-section">
+          <label class="remember-me" for="rememberMe">
+            <input type="checkbox" id="rememberMe">
+            Remember Password
+          </label>
+          <a href="#" class="forgot-pass">Forgot Password?</a>
+        </div>
+
+        <button type="submit"><span>LOGIN</span></button>
+      </form>
+
+      <p>Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Form validation
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const username = document.getElementById('username');
+      const password = document.getElementById('password');
+      const usernameError = document.getElementById('usernameError');
+      const passwordError = document.getElementById('passwordError');
+      
+      let isValid = true;
+
+      // Check username
+      if (!username.value.trim()) {
+        usernameError.classList.add('show');
+        username.style.borderColor = '#ff6b6b';
+        isValid = false;
+      } else {
+        usernameError.classList.remove('show');
+        username.style.borderColor = '';
+      }
+
+      // Check password
+      if (!password.value.trim()) {
+        passwordError.classList.add('show');
+        password.style.borderColor = '#ff6b6b';
+        isValid = false;
+      } else {
+        passwordError.classList.remove('show');
+        password.style.borderColor = '';
+      }
+      
+      // If validation passes, redirect to dashboard
+      if (isValid) {
+        // Store username in localStorage for dashboard
+        localStorage.setItem('currentUser', username.value);
+        // Direct redirect without delay
+        setTimeout(function() {
+          window.location.href = 'index.html';
+        }, 100);
+      }
+      
+      return false;
+    }
+  </script>
+</body>
+
+</html>

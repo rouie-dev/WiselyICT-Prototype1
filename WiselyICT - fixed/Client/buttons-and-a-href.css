@@ -1,0 +1,128 @@
+/* Reusable buttons & anchor styles for Wisely ICT */
+/* Uses CSS variables from global styles; supports dark mode when .dark is set on <html> or <body> */
+
+:root {
+  --btn-radius: 8px;
+  --btn-padding: 0.5rem 1rem;
+  --btn-font-weight: 600;
+  --btn-font-size: 0.95rem;
+}
+
+.btn,
+.bt-primary,
+.bt-secondary,
+.bt-link {
+  font-family: inherit;
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  border-radius: var(--btn-radius);
+  padding: var(--btn-padding);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+/* Primary button */
+.bt-primary,
+.btn-primary {
+  background-color: var(--primary-color, #2563eb);
+  color: var(--white, #fff);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.bt-primary:hover,
+.btn-primary:hover {
+  background-color: var(--primary-hover, #1d4ed8);
+  transform: translateY(-1px);
+}
+
+/* Secondary button */
+.bt-secondary,
+.btn-secondary {
+  background-color: var(--secondary-color, #64748b);
+  color: var(--white, #fff);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.bt-secondary:hover,
+.btn-secondary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+/* Link-style button */
+.bt-link,
+.btn-link {
+  background: transparent;
+  color: var(--primary-color, #2563eb);
+  padding: 0;
+  border: none;
+}
+.bt-link:hover,
+.btn-link:hover {
+  color: var(--primary-hover, #1d4ed8);
+  text-decoration: underline;
+}
+
+/* Small / large modifiers */
+.btn-sm { font-size: 0.85rem; padding: 0.35rem 0.75rem; }
+.btn-lg { font-size: 1.05rem; padding: 0.75rem 1.25rem; }
+
+/* Disabled state */
+.btn[disabled],
+.btn.disabled,
+.bt-primary[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Anchor tags appearance */
+a {
+  color: var(--primary-color, #2563eb);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--primary-hover, #1d4ed8);
+  text-decoration: underline;
+}
+
+/* Dark mode variants when .dark is applied to body or html */
+.dark .bt-primary,
+.dark .btn-primary {
+  /* use orange accent in dark mode */
+  background-color: var(--accent-orange, #ff8a00) !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+.dark .bt-primary:hover,
+.dark .btn-primary:hover {
+  background-color: var(--accent-orange-strong, #ff6a00) !important;
+  color: #ffffff !important;
+}
+.dark a {
+  color: var(--accent-orange, #ff8a00);
+}
+
+/* Dark focus uses a soft orange ring */
+.dark .btn:focus,
+.dark .bt-primary:focus,
+.dark a:focus {
+  outline: 3px solid rgba(255,138,0,0.18);
+  outline-offset: 2px;
+}
+
+/* Utility: button that looks like the header login-button smaller */
+.btn-pill {
+  border-radius: 9999px;
+}
+
+/* Accessibility focus */
+.btn:focus,
+.bt-primary:focus,
+.bt-link:focus,
+a:focus {
+  outline: 3px solid rgba(37,99,235,0.18);
+  outline-offset: 2px;
+}

@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 12 ICT Learning Management System</title>
+    <link rel="preload" as="image" href="assets/icp_campus.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="Header.css">
+    <link rel="stylesheet" href="buttons-and-a-href.css">
+
+    <style>
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .progress-item {
+            padding: 0.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: inherit;
+            transition: width 0.5s ease;
+        }
+
+        .progress-bar.overall {
+            background: var(--primary-color);
+        }
+
+        .progress-bar.lessons {
+            background: var(--success-color);
+        }
+
+        .progress-bar.quizzes {
+            background: #7c3aed;
+        }
+
+        /* Content sections */
+        .content-section {
+            margin-bottom: 3rem;
+        }
+
+
+
+        .content-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Grid layouts */
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .three-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+
+
+        /* Event card styles */
+        .event-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* 
+        .event-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        } */
+
+        .event-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .event-icon.priority {
+            background: #fee2e2;
+            color: var(--danger-color);
+        }
+
+        .event-icon.optional {
+            background: #dbeafe;
+            color: var(--primary-color);
+        }
+
+        .event-icon.workshop {
+            background: #d1fae5;
+            color: var(--success-color);
+        }
+
+        .event-title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .event-date {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .event-tag {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        .event-tag.high-priority {
+            background: #fee2e2;
+            color: var(--danger-color);
+        }
+
+        .event-tag.optional {
+            background: #dbeafe;
+            color: var(--primary-color);
+        }
+
+        .event-tag.workshop {
+            background: #d1fae5;
+            color: var(--success-color);
+        }
+
+        /* Career path styles */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .career-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .career-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .career-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .career-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .career-description {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .career-salary {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .career-skills {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .career-next-steps {
+            background: #dbeafe;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+        }
+
+        .next-steps-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .next-steps-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps-list li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .next-steps-list li::before {
+            content: '•';
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+        }
+
+        .important-note {
+           
+            background: linear-gradient(135deg, #4475c7, #658dc0);
+            border-left: 4px solid var(--primary-color);
+            color: var(--text-dark);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 4px;
+        }
+        .important-note h2 {
+           display: flex;
+           justify-content: center;
+            margin-bottom: 0.5rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: 700;
+        }
+        .important-note p {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Footer styles */
+        .site-footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-subtitle {
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        /* Dark mode adjustments */
+        .dark .content-card,
+        .dark .event-card,
+        .dark .calendar-container,
+        .dark .career-card {
+            background: var(--dark-card);
+            border-color: var(--border-color);
+        }
+
+        .dark .calendar-day-header {
+            background: #475569;
+        }
+
+        .dark .calendar-day.has-event {
+            background: #4c1d95;
+            border-color: #7c3aed;
+            color: #a78bfa;
+        }
+
+        .dark .calendar-reminders {
+            background: #1e3a8a;
+        }
+
+        .dark .career-next-steps {
+            background: #1e3a8a;
+        }
+
+        /* Utility classes for animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Calendar styles */
+        .content-section {
+            width: 100%;
+            background: rgba(173, 197, 245, 0.2);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow);
+            padding: 2rem 0;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        /* Flex Layout: Calendar + Events */
+        .calendar-wrapper {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            width: 90%;
+            max-width: 1100px;
+        }
+
+        /* Calendar Box */
+        .calendar-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            width: 400px;
+
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar-nav-btn {
+            background: var(--light-bg);
+            border: none;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .calendar-nav-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-day-header {
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+            background: var(--light-bg);
+            border-radius: 4px;
+        }
+
+        .calendar-day {
+            min-height: 40px;
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        .calendar-day:hover {
+            background: var(--light-bg);
+            border-color: var(--primary-color);
+        }
+
+        .calendar-day.today {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .calendar-day.has-event {
+            background: #ede9fe;
+            border-color: #7c3aed;
+            color: #7c3aed;
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 6px;
+            height: 6px;
+            background: #7c3aed;
+            border-radius: 50%;
+        }
+
+        .calendar-day.today.has-event::after {
+            background: white;
+        }
+
+        /* Upcoming Events Box */
+        .calendar-reminders {
+            background: rgba(219, 234, 254, 0.6);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.25rem 1.5rem;
+            width: 350px;
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+            max-height: 400px;
+        }
+
+        .reminders-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .reminders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .reminder-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+        }
+
+        .notification-badge {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        /* Responsive (mobile screens) */
+        @media (max-width: 768px) {
+            .calendar-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .calendar-container,
+            .calendar-reminders {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="main-container header-flex">
+            <div class="logo-area">
+                <img src="assets/icp_logo.png" alt="" class="logo" />
+                <div class="site-title">
+                    <h1>WISELY ICT</h1>
+                    <p class="site-subtitle">Learning Management System</p>
+                </div>
+            </div>
+            <!-- From Uiverse.io by satyamchaudharydev -->
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+            <button class="login-button">
+                <a href="About Us.html">Log out</a>
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+                        clip-rule="evenodd"></path>
+                </svg>
+            </button>
+            </div>
+            <!-- ✅ Burger menu button inside header-flex -->
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <nav class="main-navigation formal-nav">
+        <div class="main-container">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="lesson.html" class="nav-link">Lessons</a></li>
+                <li><a href="quiz.html" class="nav-link">Quizzes</a></li>
+                <li><a href="forum.html" class="nav-link">Forum</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Progress Section -->
+    <div class="progress-section">
+        <div class="main-container">
+            <div class="progress-grid">
+                <!-- Overall Progress -->
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-label">Course Progress</span>
+                        <span class="progress-label" id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar overall" style="width: 0%" id="progress-bar"></div>
+                    </div>
+                </div>
+                <!-- Lessons Completed -->
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-label">Lessons Viewed</span>
+                        <span class="progress-label" id="lessons-progress">0/6</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar lessons" style="width: 0%" id="lessons-bar"></div>
+                    </div>
+                </div>
+                <!-- Quizzes Completed -->
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span class="progress-label">Quizzes Passed</span>
+                        <span class="progress-label" id="quizzes-progress">0/2</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar quizzes" style="width: 0%" id="quizzes-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Course Overview -->
+        <section id="overview" class="content-section">
+            <div class="content-card">
+                <h2 class="section-title">Course Overview</h2>
+                <p>Welcome to ICT! This comprehensive course will prepare you for the digital world and
+                    potential careers in technology.</p>
+
+                <div class="two-column-grid">
+                    <div>
+                        <h3
+                            style="font-size: 1.125rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1rem;">
+                            What You'll Learn</h3>
+                        <ul style="list-style: none; padding: 0; color: var(--text-light);">
+                            <li style="margin-bottom: 0.5rem;">• ICT Fundamentals and Digital Literacy</li>
+                            <li style="margin-bottom: 0.5rem;">• Computer Hardware and Software Systems</li>
+                            <li style="margin-bottom: 0.5rem;">• Programming and Algorithm Development</li>
+                            <li style="margin-bottom: 0.5rem;">• Database Design and Management</li>
+                            <li style="margin-bottom: 0.5rem;">• Web Development Technologies</li>
+                            <li style="margin-bottom: 0.5rem;">• Network Security and Ethics</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3
+                            style="font-size: 1.125rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1rem;">
+                            Course Structure</h3>
+                        <ul style="list-style: none; padding: 0; color: var(--text-light);">
+                            <li style="margin-bottom: 0.5rem;">• Comprehensive Lesson Modules</li>
+                            <li style="margin-bottom: 0.5rem;">• PDF Study Materials for Each Topic</li>
+                            <li style="margin-bottom: 0.5rem;">• Video Tutorials and Demonstrations</li>
+                            <li style="margin-bottom: 0.5rem;">• Pre-built Codes and Code Editor</li>
+                            <li style="margin-bottom: 0.5rem;">• Interactive Quizzes and Assessments</li>
+                            <li style="margin-bottom: 0.5rem;">• Career Guidance and Pathways</li>
+                            <li style="margin-bottom: 0.5rem;">•Lessons Aligned with ICP's ICT Strand</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 🌐 EVENT CALENDAR SECTION -->
+        <section id="calendar" class="content-section">
+            <h2 class="section-title">Event Calendar</h2>
+
+            <div class="calendar-wrapper">
+                <!-- 📅 Calendar Box -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 class="calendar-title" id="calendar-month">October 2025</h3>
+                        <div class="calendar-nav">
+                            <button id="prev-month" class="calendar-nav-btn">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" style="fill:var(--calendar-icon-color, var(--text-dark)); stroke:var(--calendar-icon-color, var(--text-dark))">
+                                    <path fill-rule="evenodd" fill="currentColor" stroke="currentColor"
+                                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                            <button id="next-month" class="calendar-nav-btn">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" style="fill:var(--calendar-icon-color, var(--text-dark)); stroke:var(--calendar-icon-color, var(--text-dark))">
+                                    <path fill-rule="evenodd" fill="currentColor" stroke="currentColor"
+                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <div class="calendar-day-header">Sun</div>
+                        <div class="calendar-day-header">Mon</div>
+                        <div class="calendar-day-header">Tue</div>
+                        <div class="calendar-day-header">Wed</div>
+                        <div class="calendar-day-header">Thu</div>
+                        <div class="calendar-day-header">Fri</div>
+                        <div class="calendar-day-header">Sat</div>
+                    </div>
+
+                    <div id="calendar-grid" class="calendar-grid">
+                        <!-- Calendar days generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- 🎉 Upcoming Events Box -->
+                <div class="calendar-reminders">
+                    <h4 class="reminders-title">📅 Upcoming Events</h4>
+                    <div id="reminders-list" class="reminders-list">
+                        <div class="reminder-item">
+                            <span class="notification-badge"></span>
+                            Web Dev Workshop - 2 days remaining
+                        </div>
+                        <div class="reminder-item">
+                            <span class="notification-badge"></span>
+                            Career Fair - 5 days remaining
+                        </div>
+                        <div class="reminder-item">
+                            <span class="notification-badge"></span>
+                            Hackathon 2025 - 10 days remaining
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Upcoming Events -->
+        <section id="events" class="content-section">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="three-column-grid">
+
+                <!-- 🎓 Final Project -->
+                <div class="event-card" id="event-final-project">
+                    <div class="event-header">
+                        <div class="event-icon priority">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="event-title">Final Project Submission</h3>
+                            <p class="event-date" id="date-final-project">December 1, 2024</p>
+                        </div>
+                    </div>
+                    <p>Submit your final ICT project including documentation and presentation materials.</p>
+                    <span class="event-tag high-priority">High Priority</span>
+                </div>
+
+                <!-- 💼 Career Fair -->
+                <div class="event-card" id="event-career-fair">
+                    <div class="event-header">
+                        <div class="event-icon optional">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="event-title">Career Fair</h3>
+                            <p class="event-date" id="date-career-fair">November 25, 2024</p>
+                        </div>
+                    </div>
+                    <p>Meet with tech industry professionals and explore career opportunities in ICT.</p>
+                    <span class="event-tag optional">Optional</span>
+                </div>
+
+                <!-- 💻 Web Dev Workshop -->
+                <div class="event-card" id="event-web-workshop">
+                    <div class="event-header">
+                        <div class="event-icon workshop">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="event-title">Web Dev Workshop</h3>
+                            <p class="event-date" id="date-web-workshop">November 22, 2024</p>
+                        </div>
+                    </div>
+                    <p>Advanced web development techniques using modern frameworks and tools.</p>
+                    <span class="event-tag workshop">Workshop</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Career Path Section -->
+        <section id="career" class="content-section">
+            <h2 class="section-title">ICT Career Pathways</h2>
+            <div class="career-grid">
+
+                <div class="career-card">
+                    <div class="career-icon">💻</div>
+                    <h3 class="career-title">Software Developer</h3>
+                    <p class="career-description">Design and create software applications, websites, and mobile apps.
+                    </p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱30,000 – ₱90,000/month</p>
+                        <p class="career-skills">Skills: Programming, Problem-solving, Teamwork</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🔒</div>
+                    <h3 class="career-title">Cybersecurity Specialist</h3>
+                    <p class="career-description">Protect organizations from digital threats and security breaches.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱40,000 – ₱120,000/month</p>
+                        <p class="career-skills">Skills: Network Security, Risk Analysis, Attention to Detail</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">📊</div>
+                    <h3 class="career-title">Data Analyst</h3>
+                    <p class="career-description">Analyze data to help businesses make informed decisions.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱25,000 – ₱70,000/month</p>
+                        <p class="career-skills">Skills: Statistics, Data Visualization, Critical Thinking</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🌐</div>
+                    <h3 class="career-title">Web Designer</h3>
+                    <p class="career-description">Create visually appealing and user-friendly websites.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱20,000 – ₱60,000/month</p>
+                        <p class="career-skills">Skills: HTML, CSS, Creativity, User Experience</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🎮</div>
+                    <h3 class="career-title">Game Developer</h3>
+                    <p class="career-description">Design and create interactive video games for various platforms.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱25,000 – ₱70,000/month</p>
+                        <p class="career-skills">Skills: C#, Unity/Unreal Engine, Creativity, Teamwork</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🔧</div>
+                    <h3 class="career-title">IT Support Specialist</h3>
+                    <p class="career-description">Provide technical support and maintain computer systems.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱15,000 – ₱40,000/month</p>
+                        <p class="career-skills">Skills: Troubleshooting, Communication, Hardware Knowledge</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🤖</div>
+                    <h3 class="career-title">AI / Machine Learning Engineer</h3>
+                    <p class="career-description">Develop intelligent systems using artificial intelligence and data.
+                    </p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱60,000 – ₱150,000/month</p>
+                        <p class="career-skills">Skills: Python, Data Science, Machine Learning</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🛰️</div>
+                    <h3 class="career-title">Network Administrator</h3>
+                    <p class="career-description">Manage and secure an organization’s computer networks.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱30,000 – ₱80,000/month</p>
+                        <p class="career-skills">Skills: Networking, Security, Troubleshooting</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">🗂️</div>
+                    <h3 class="career-title">Systems Analyst</h3>
+                    <p class="career-description">Evaluate and improve IT systems to meet business needs.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱35,000 – ₱85,000/month</p>
+                        <p class="career-skills">Skills: Analysis, Database Design, Documentation</p>
+                    </div>
+                </div>
+
+                <div class="career-card">
+                    <div class="career-icon">☁️</div>
+                    <h3 class="career-title">Cloud Engineer</h3>
+                    <p class="career-description">Set up and manage cloud computing systems for companies.</p>
+                    <div>
+                        <p class="career-salary">Average Salary: ₱50,000 – ₱130,000/month</p>
+                        <p class="career-skills">Skills: AWS/Azure, DevOps, Scripting, Linux</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="important-note">
+                <h2>Important Note:</h2>
+                <p> The evaluation results are based on your quiz performance and
+                    are meant to guide you. Your future career path is still your personal choice.</p>
+            </div>
+        </section>
+
+
+        <div class="career-next-steps">
+            <h3 class="next-steps-title">Next Steps for Your ICT Career</h3>
+            <ul class="next-steps-list">
+                <li>Complete your Grade 12 ICT certification</li>
+                <li>Consider pursuing a diploma or degree in Computer Science, IT, or related field</li>
+                <li>Build a portfolio of projects to showcase your skills</li>
+                <li>Gain practical experience through internships or part-time work</li>
+                <li>Stay updated with the latest technology trends and continue learning</li>
+                <li>Network with professionals in your chosen field</li>
+            </ul>
+        </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <h3 class="footer-title">Wisely ICT</h3>
+            <p class="footer-subtitle">Web-based Insightful System For Empowering Learning Of Youth ICT Students</p>
+            <div>
+                <p class="footer-copyright">© 2025 Wisely ICT. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // ✅ Navigation toggle for mobile
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navList = document.querySelector('.nav-list');
+
+        if (toggleButton && navList) {
+            toggleButton.addEventListener('click', () => {
+                navList.classList.toggle('active');
+            });
+        }
+
+
+        // ✅ Calendar System (Working Frontend Only)
+        const calendarGrid = document.getElementById("calendar-grid");
+        const monthLabel = document.getElementById("calendar-month");
+        const prevBtn = document.getElementById("prev-month");
+        const nextBtn = document.getElementById("next-month");
+
+        let currentDate = new Date();
+
+        function renderCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+
+            const startDay = firstDay.getDay();
+            const totalDays = lastDay.getDate();
+
+            // Update month label
+            if (monthLabel)
+                monthLabel.textContent = date.toLocaleString("default", { month: "long", year: "numeric" });
+
+            // Clear old days
+            if (calendarGrid) {
+                calendarGrid.innerHTML = "";
+
+                // Empty slots
+                for (let i = 0; i < startDay; i++) {
+                    const empty = document.createElement("div");
+                    empty.classList.add("calendar-day", "empty");
+                    calendarGrid.appendChild(empty);
+                }
+
+                // Days
+                for (let day = 1; day <= totalDays; day++) {
+                    const dayCell = document.createElement("div");
+                    dayCell.classList.add("calendar-day");
+                    dayCell.textContent = day;
+
+                    const today = new Date();
+                    if (
+                        day === today.getDate() &&
+                        month === today.getMonth() &&
+                        year === today.getFullYear()
+                    ) {
+                        dayCell.classList.add("today");
+                    }
+
+                    calendarGrid.appendChild(dayCell);
+                }
+            }
+        }
+
+        // Calendar month navigation
+        if (prevBtn && nextBtn) {
+            prevBtn.addEventListener("click", () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar(currentDate);
+            });
+
+            nextBtn.addEventListener("click", () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar(currentDate);
+            });
+        }
+
+        // Initial calendar render
+        renderCalendar(currentDate);
+
+
+        // ✅ Update event dates to current year automatically
+        document.querySelectorAll(".event-date").forEach(dateEl => {
+            let text = dateEl.textContent.trim();
+            let currentYear = new Date().getFullYear();
+            text = text.replace(/\b\d{4}\b/, currentYear);
+            dateEl.textContent = text;
+        });
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const today = new Date();
+            const currentYear = today.getFullYear();
+
+            // Define events with their element IDs
+            const events = [
+                { id: "date-final-project" },
+                { id: "date-career-fair" },
+                { id: "date-web-workshop" }
+            ];
+
+            events.forEach(evt => {
+                const el = document.getElementById(evt.id);
+                if (!el) return;
+
+                // Replace year with current
+                let text = el.textContent.trim();
+                text = text.replace(/\b\d{4}\b/, currentYear);
+                el.textContent = text;
+
+                // Parse and calculate days remaining
+                const eventDate = new Date(`${text}`);
+                if (!isNaN(eventDate)) {
+                    const diffTime = eventDate - today;
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                    let statusText = "";
+                    if (diffDays > 0) {
+                        statusText = `${diffDays} days remaining`;
+                    } else if (diffDays === 0) {
+                        statusText = "📅 Happening Today!";
+                    } else {
+                        statusText = "✅ Finished";
+                        el.closest(".event-card").style.opacity = "0.7";
+                    }
+
+                    // Create or update status
+                    let statusEl = el.closest(".event-card").querySelector(".event-status");
+                    if (!statusEl) {
+                        statusEl = document.createElement("p");
+                        statusEl.classList.add("event-status");
+                        el.closest(".event-card").appendChild(statusEl);
+                    }
+                    statusEl.textContent = statusText;
+                }
+            });
+        });
+
+
+        // ✅ Smooth scrolling for navi
+        // gation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+
+    </script>
+    <script>
+        // JS fallback: ensure calendar nav SVGs use the button's computed color.
+        (function ensureCalendarSvgVisible() {
+            const ids = ['prev-month', 'next-month'];
+
+            function applyColor() {
+                ids.forEach(id => {
+                    const btn = document.getElementById(id);
+                    if (!btn) return;
+                    const svg = btn.querySelector('svg');
+                    if (!svg) return;
+
+                    // Use computed color of the button as authoritative
+                    const style = getComputedStyle(btn);
+                    const color = style.color || style.getPropertyValue('color') || '#000';
+
+                    // Apply to svg element (inline style)
+                    svg.style.opacity = '1';
+
+                    // Convert computed color to an explicit hex to write into SVG attributes
+                    const rgb = colorToRgb(color);
+                    const hex = rgb ? rgbToHex(rgb.r, rgb.g, rgb.b) : null;
+
+                    Array.from(svg.querySelectorAll('*')).forEach(el => {
+                        try {
+                            if (el.tagName.toLowerCase() === 'path' || el.tagName.toLowerCase() === 'circle' || el.tagName.toLowerCase() === 'rect' || el.tagName.toLowerCase() === 'polyline' || el.tagName.toLowerCase() === 'polygon') {
+                                if (hex) {
+                                    el.setAttribute('fill', hex);
+                                    el.setAttribute('stroke', hex);
+                                } else {
+                                    el.setAttribute('fill', 'currentColor');
+                                    el.setAttribute('stroke', 'currentColor');
+                                }
+                                el.style.opacity = '1';
+                            } else {
+                                if (hex) {
+                                    el.style.fill = hex;
+                                    el.style.stroke = hex;
+                                } else {
+                                    el.style.fill = 'currentColor';
+                                    el.style.stroke = 'currentColor';
+                                }
+                                el.style.opacity = '1';
+                            }
+                        } catch (e) {
+                            // ignore attribute errors
+                        }
+                    });
+
+                    // As a final fallback, set the button's color to a guaranteed-contrasting value
+                    // when the computed color appears to be fully transparent or white-on-white.
+                    // This helps in cases where page-level rules made the button text color invisible.
+                    if (rgb) {
+                        // If computed color is near-white, force a darker color for visibility
+                        if (rgb.r > 240 && rgb.g > 240 && rgb.b > 240) {
+                            svg.style.color = 'var(--text-on-dark, #e9f2f8)';
+                        }
+                    }
+                });
+            }
+
+            function rgbToHex(r, g, b) {
+                return '#' + [r, g, b].map(x => {
+                    const hex = x.toString(16);
+                    return hex.length === 1 ? '0' + hex : hex;
+                }).join('');
+            }
+
+            // Convert CSS color to rgb object when possible
+            function colorToRgb(col) {
+                const ctx = document.createElement('canvas').getContext('2d');
+                if (!ctx) return null;
+                ctx.fillStyle = col;
+                const computed = ctx.fillStyle; // standardized
+                // computed will be like 'rgb(r, g, b)' or '#rrggbb'
+                const m = computed.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                if (m) return { r: parseInt(m[1], 10), g: parseInt(m[2], 10), b: parseInt(m[3], 10) };
+                return null;
+            }
+
+            // Run initially and after theme toggle
+            applyColor();
+
+            // Watch for body class changes (theme toggle) and re-apply
+            const observer = new MutationObserver(mutations => {
+                for (const m of mutations) {
+                    if (m.attributeName === 'class') {
+                        applyColor();
+                        break;
+                    }
+                }
+            });
+
+            observer.observe(document.body, { attributes: true });
+
+            // Also re-apply on window resize and focus (in case of computed style changes)
+            window.addEventListener('resize', applyColor);
+            window.addEventListener('focus', applyColor);
+
+            // Diagnostic helper: if the icons remain invisible, print computed styles to console
+            window.__calIconDiagnostics = function() {
+                ids.forEach(id => {
+                    const btn = document.getElementById(id);
+                    if (!btn) return console.log(id, 'button missing');
+                    const svg = btn.querySelector('svg');
+                    console.log('---', id, '---');
+                    console.log('button computed color:', getComputedStyle(btn).color);
+                    if (svg) {
+                        console.log('svg inline style color:', svg.style.color, 'fill:', svg.style.fill, 'stroke:', svg.style.stroke, 'opacity:', svg.style.opacity);
+                        Array.from(svg.querySelectorAll('*')).forEach((el, i) => {
+                            console.log(id, 'child', i, el.tagName, 'attr fill=', el.getAttribute('fill'), 'attr stroke=', el.getAttribute('stroke'), 'style.fill=', el.style.fill, 'style.stroke=', el.style.stroke);
+                        });
+                    }
+                });
+            };
+        })();
+    </script>
+    <script>
+        // Theme toggle: toggles .dark on body and persists user preference
+        (function() {
+            const toggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            const storageKey = 'wiselyict-theme';
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    body.classList.add('dark');
+                    toggle.textContent = '☀️';
+                } else {
+                    body.classList.remove('dark');
+                    toggle.textContent = '🌙';
+                }
+            }
+
+            // Init from localStorage or system preference
+            const saved = localStorage.getItem(storageKey);
+            if (saved !== null) {
+                applyTheme(saved === 'dark');
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme(true);
+            }
+
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    const isDark = body.classList.toggle('dark');
+                    localStorage.setItem(storageKey, isDark ? 'dark' : 'light');
+                    applyTheme(isDark);
+                    fixLoginButtonText(); // Force white text on login button
+                });
+            }
+
+            // Fix login button text visibility in dark mode
+            function fixLoginButtonText() {
+                const loginBtn = document.querySelector('.login-button');
+                const loginBtnLink = document.querySelector('.login-button a');
+                
+                if (body.classList.contains('dark')) {
+                    if (loginBtn) {
+                        loginBtn.style.color = '#ffffff !important';
+                    }
+                    if (loginBtnLink) {
+                        loginBtnLink.style.color = '#ffffff !important';
+                    }
+                }
+            }
+
+            // Run on init and when theme changes
+            fixLoginButtonText();
+        })();
+    </script>
+    <script>
+        // Runtime fallback: ensure event titles, dates, statuses, and icon svgs are readable in dark mode
+        (function ensureEventContrast() {
+            const selectors = {
+                title: '.event-title',
+                date: '.event-date',
+                status: '.event-status',
+                iconSvgs: '.event-icon svg'
+            };
+
+            function applyDarkInline() {
+                document.querySelectorAll(selectors.title).forEach(el => {
+                    el.style.color = getComputedStyle(document.body).getPropertyValue('--text-on-dark') || '#e9f2f8';
+                    el.style.fontWeight = '700';
+                });
+
+                document.querySelectorAll(selectors.date).forEach(el => {
+                    el.style.color = 'rgba(255,255,255,0.85)';
+                    el.style.fontWeight = '600';
+                });
+
+                document.querySelectorAll(selectors.status).forEach(el => {
+                    el.style.color = getComputedStyle(document.body).getPropertyValue('--text-on-dark') || '#e9f2f8';
+                    el.style.fontWeight = '600';
+                });
+
+                document.querySelectorAll(selectors.iconSvgs).forEach(svg => {
+                    svg.style.fill = 'currentColor';
+                    svg.style.stroke = 'currentColor';
+                    svg.style.color = getComputedStyle(document.body).getPropertyValue('--text-on-dark') || '#e9f2f8';
+                    Array.from(svg.querySelectorAll('*')).forEach(ch => {
+                        ch.style.fill = 'currentColor';
+                        ch.style.stroke = 'currentColor';
+                    });
+                });
+            }
+
+            function removeInline() {
+                document.querySelectorAll(selectors.title + ',' + selectors.date + ',' + selectors.status).forEach(el => {
+                    el.style.color = '';
+                    el.style.fontWeight = '';
+                });
+                document.querySelectorAll(selectors.iconSvgs).forEach(svg => {
+                    svg.style.fill = '';
+                    svg.style.stroke = '';
+                    svg.style.color = '';
+                    Array.from(svg.querySelectorAll('*')).forEach(ch => {
+                        ch.style.fill = '';
+                        ch.style.stroke = '';
+                    });
+                });
+            }
+
+            const obs = new MutationObserver(() => {
+                if (document.body.classList.contains('dark')) applyDarkInline(); else removeInline();
+            });
+
+            obs.observe(document.body, { attributes: true });
+
+            // Run on load
+            if (document.body.classList.contains('dark')) applyDarkInline();
+        })();
+    </script>
+    <script>
+        // Simple: Apply bright colors to event tags, icons, badges, and calendar arrows in dark mode
+        (function() {
+            function applyDarkColors() {
+                if (!document.body.classList.contains('dark')) return;
+
+                // Event tags: white text on bright solid backgrounds
+                document.querySelectorAll('.event-tag').forEach(el => {
+                    el.style.background = '#d32f2f';
+                    el.style.color = '#ffffff';
+                    if (el.classList.contains('optional')) el.style.background = '#1976d2';
+                    if (el.classList.contains('workshop')) el.style.background = '#388e3c';
+                });
+
+                // Event icons: bright colored backgrounds with white SVG
+                document.querySelectorAll('.event-icon').forEach(el => {
+                    el.style.background = '#d32f2f';
+                    if (el.classList.contains('optional')) el.style.background = '#1976d2';
+                    if (el.classList.contains('workshop')) el.style.background = '#388e3c';
+                    el.style.color = '#ffffff';
+                    // Make SVG icons white
+                    const svg = el.querySelector('svg');
+                    if (svg) {
+                        Array.from(svg.querySelectorAll('*')).forEach(path => {
+                            path.style.fill = '#ffffff';
+                            path.style.stroke = '#ffffff';
+                        });
+                    }
+                });
+
+                // Badges: red with white border
+                document.querySelectorAll('.notification-badge').forEach(el => {
+                    el.style.background = '#ff5722';
+                    el.style.border = '2px solid #ffffff';
+                    el.style.width = '12px';
+                    el.style.height = '12px';
+                });
+
+                // Text in upcoming events
+                document.querySelectorAll('.reminder-item').forEach(el => {
+                    el.style.color = '#ffffff';
+                });
+
+                // Calendar arrows: make SVG paths white and button text white
+                document.querySelectorAll('#prev-month, #next-month').forEach(btn => {
+                    btn.style.color = '#ffffff';
+                    const svg = btn.querySelector('svg');
+                    if (svg) {
+                        Array.from(svg.querySelectorAll('*')).forEach(path => {
+                            path.style.fill = '#ffffff';
+                            path.style.stroke = '#ffffff';
+                            path.setAttribute('fill', '#ffffff');
+                            path.setAttribute('stroke', '#ffffff');
+                        });
+                    }
+                });
+            }
+
+            // Apply on load
+            applyDarkColors();
+
+            // Re-apply when dark class changes
+            const obs = new MutationObserver(() => {
+                applyDarkColors();
+            });
+            obs.observe(document.body, { attributes: true });
+        })();
+    </script>
+</body>
+
+</html>

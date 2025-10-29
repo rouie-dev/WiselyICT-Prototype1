@@ -1,0 +1,1067 @@
+
+  html,
+  body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  img,
+  iframe {
+    max-width: 100%;
+    display: block;
+  }
+
+
+  /* Layout components */
+  body {
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    background: linear-gradient(135deg, rgba(68,117,199,0.08), var(--primary-color));
+
+  }
+
+  /* header */
+  .main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Header — Uniform Height, Formal Look */
+  .site-header {
+    background: linear-gradient(135deg, rgba(30,58,138,0.95), var(--primary-color));
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+    border-bottom: 3px solid var(--primary-hover);
+    height: 80px;
+    /* ✅ fixed uniform height */
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10000; /* keep header above overlays */
+
+  }
+
+  /* Keep header and navigation content centered and unaffected by page-level margins (aside)
+     Use margin: 0 auto to preserve centered layout while preventing side effects when the
+     page content toggles a left margin. The !important prevents overrides from page CSS. */
+  .site-header .main-container {
+    margin: 0 auto !important;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+  }
+
+  .main-navigation .main-container {
+    margin: 0 auto !important;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+  }
+
+  .header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--border-radius);
+    background: var(--white);
+    object-fit: cover;
+    box-shadow: var(--shadow);
+  }
+
+  .site-title h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .site-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    line-height: 1;
+  }
+
+  /* Navigation stays below header */
+  .main-navigation {
+    background: rgba(255, 255, 255, 0.2);
+    /* light transparent */
+    backdrop-filter: blur(5px);
+    /* apply blur */
+    -webkit-backdrop-filter: blur(5px);
+    /* for Safari */
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 80px;
+    z-index: 999;
+  }
+
+  /* keep navigation just under header but above most overlays */
+  .main-navigation { z-index: 9999; }
+
+  .nav-list {
+    display: flex;
+    justify-content: center;
+    margin-top: 1px;
+    gap: 2rem;
+    padding: 0.75rem 0;
+    list-style: none; /* ensure no bullets */
+    margin: 0; /* reset any external margin */
+    padding-left: 0; /* remove default ul padding */
+  }
+
+  .nav-link {
+    color: var(--text-on-light);
+    text-decoration: none;
+    font-weight: 500;
+    list-style: none;
+    position: relative;
+    padding: 0.4rem 0;
+    transition: color 0.3s ease;
+  }
+
+  /* Extra specificity to hide list markers across browsers */
+  .main-navigation .nav-list li,
+  .main-navigation .nav-list li::marker {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+  background: var(--primary-color);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--primary-color);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link.active {
+    color: var(--primary-color);
+  }
+
+  /* Burger menu button */
+  .menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* Hide nav-list on mobile initially */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .main-navigation .nav-list {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background-color: white;
+      box-shadow: var(--shadow-lg);
+      border-top: 1px solid var(--border-color);
+      border-radius: 5px;
+    }
+
+    .main-navigation .nav-list.active {
+      display: flex;
+    }
+
+    .main-navigation .nav-link {
+      padding: 0.5rem 1rem;
+    }
+  }
+
+  /* From Uiverse.io by satyamchaudharydev */
+  .login-button {
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    padding-block: 0.5rem;
+    padding-inline: 1.25rem;
+    background-color: var(--primary-color);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    gap: 10px;
+    font-weight: bold;
+    border: 3px solid rgba(255,255,255,0.3);
+    outline: none;
+    overflow: hidden;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .login-button a {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    transition: all 0.3s ease-in-out;
+  }
+
+    .login-button:hover {
+    transform: scale(1.05);
+    border-color: rgba(255,255,255,0.6);
+  }
+
+  .login-button:hover .icon {
+    transform: translate(4px);
+  }
+
+  .login-button:hover::before {
+    animation: shine 1.5s ease-out infinite;
+  }
+
+  .login-button::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100%;
+    background-image: linear-gradient(120deg,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.8),
+        rgba(255, 255, 255, 0) 70%);
+    top: 0;
+    left: -100px;
+    opacity: 0.6;
+  }
+
+  @keyframes shine {
+    0% {
+      left: -100px;
+    }
+
+    60% {
+      left: 100%;
+    }
+
+    to {
+      left: 100%;
+    }
+  }
+
+/* Theme toggle button (small) */
+  .theme-toggle {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Dark mode header/nav overrides when .dark is applied to <body> or <html> */
+.dark {
+  /* body-level dark variables used for orange theme */
+  --dark-bg-1: #071018; /* very dark blue-black */
+  --dark-mid: #2b1006; /* deep brown for smooth transition */
+  --accent-orange: #9b5d17; /* main orange */
+  --accent-orange-strong: #994910; /* hover */
+  --text-on-accent: #ffffff;
+}
+
+body.dark {
+  background: linear-gradient(135deg, var(--dark-bg-1), var(--dark-mid) 60%, var(--accent-orange));
+  color: var(--text-on-accent);
+}
+
+.dark .site-header {
+  /* orange header gradient */
+  background: linear-gradient(135deg, rgba(58,18,0,0.95) 0%, var(--accent-orange) 100%);
+  color: var(--text-on-accent);
+  border-bottom-color: rgba(0,0,0,0.12);
+}
+.dark .main-navigation {
+  background: linear-gradient(180deg, rgba(20,8,4,0.8), rgba(20,8,4,0.6));
+  border-bottom-color: rgba(255,255,255,0.02);
+}
+.dark .nav-link {
+  color: rgba(255,255,255,0.9);
+}
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: var(--accent-orange);
+}
+.dark .login-button {
+  background-color: rgba(255,255,255,0.06);
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.06);
+}
+.dark .login-button a {
+  color: #ffffff !important;
+}
+
+/* Ensure nav links never show the browser/text-decoration underline and
+   remove mobile "border-bottom" lines that look like underlines. Keep the
+   animated ::after underline for hover/active states only. */
+.main-navigation .nav-link,
+.main-navigation .nav-link:link,
+.main-navigation .nav-link:visited,
+.main-navigation .nav-link:hover,
+.main-navigation .nav-link:focus {
+  text-decoration: none !important;
+  border-bottom: none !important; /* override mobile rule that adds a bottom border */
+  background: transparent !important;
+}
+
+@media (max-width: 768px) {
+  /* Mobile override: remove the divider line under each nav item so it
+     doesn't look like a persistent underline. The visible animated underline
+     is controlled by .nav-link::after and the hover/active rules. */
+  .main-navigation .nav-link {
+    border-bottom: none !important;
+  }
+}
+
+/* Dark-mode readability: make common text and headings switch to light
+   readable colors and ensure anchors have adequate contrast. These are
+   intentionally targeted (not global) to avoid surprising non-dark rules. */
+.dark {
+  --text-on-dark: #e9f2f8; /* general readable text on dark background */
+  --muted-on-dark: rgba(255,255,255,0.78);
+  --link-on-dark: var(--accent-orange);
+  --calendar-icon-color: var(--text-on-dark);
+}
+
+body.dark,
+.dark .main-container,
+.dark p,
+.dark li,
+.dark .section-title,
+.dark .about-welcome,
+.dark .about-title,
+.dark .about-text,
+.dark .content-block h1,
+.dark .calendar-title,
+.dark .announcement h1,
+.dark .announcement-content h3,
+.dark .contact-box,
+.dark .contact-box h2 {
+  color: var(--text-on-dark) !important;
+}
+
+.dark a,
+.dark a:link,
+.dark a:visited {
+  color: var(--link-on-dark) !important;
+  text-decoration: none !important; /* keep links clean; hover can add underline */
+}
+.dark a:hover,
+.dark a:focus {
+  color: var(--accent-orange-strong) !important;
+  text-decoration: underline !important;
+}
+
+/* Keep the nav-link hover/active color driven by accent so the animated
+   underline remains visible and consistent. */
+.dark .nav-link {
+  color: var(--text-on-dark) !important;
+}
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: var(--accent-orange) !important;
+}
+
+/* Force readable text color across the main content in dark mode. This
+   ensures pages with explicit dark colors become legible. We then re-apply
+   deliberate exceptions (links, buttons) below. */
+.dark .main-container,
+.dark .main-container * {
+  color: var(--text-on-dark) !important;
+}
+
+/* Exceptions: anchors and primary interactive elements keep their accents */
+.dark a,
+.dark a:link,
+.dark a:visited { color: var(--accent-orange) !important; }
+.dark .bt-primary,
+.dark .btn-primary,
+.dark .login-button { color: #ffffff !important; }
+
+/* Comprehensive dark-mode text color reset
+   Apply a single readable color to most textual elements so pages
+   authored with inline or component-level colors still become readable
+   when `.dark` is active. Exceptions: anchors/links keep the accent color
+   (handled above), and components that intentionally use strong brand
+   colors should be changed separately if desired. */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark p,
+.dark li,
+.dark span,
+.dark label,
+.dark small,
+.dark strong,
+.dark em,
+.dark b,
+.dark input,
+.dark textarea,
+.dark select,
+.dark button,
+.dark .section-title,
+.dark .lesson-title,
+.dark .lesson-description,
+.dark .material-title,
+.dark .material-description,
+.dark .about-welcome,
+.dark .about-title,
+.dark .about-text,
+.dark .content-block h1,
+.dark .calendar-title,
+.dark .announcement h1,
+.dark .announcement-content h3,
+.dark .contact-box,
+.dark .contact-box h2,
+.dark .quiz-title,
+.dark .question-text,
+.dark .quiz-option,
+.dark .aside-lesson-item,
+.dark .aside-category-title,
+.dark .aside-subtitle,
+.dark .material-link,
+.dark .pdf-actions a {
+  color: var(--text-on-dark) !important;
+}
+
+/* Ensure form placeholders and input text are readable */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgba(255,255,255,0.65) !important;
+}
+
+/* Buttons that intentionally show white text (primary CTAs) keep their own colors,
+   but ensure generic buttons inherit readable text color unless they specify one. */
+.dark button:not(.bt-primary):not(.login-button):not(.btn-primary) {
+  color: var(--text-on-dark) !important;
+}
+
+/* Strong About Us dark-mode overrides (Header.css is loaded last so these win) */
+.dark .about-section {
+  background: linear-gradient(180deg, rgba(6,10,20,0.9), rgba(12,16,28,0.95)) !important;
+  padding: 60px 20px !important;
+}
+
+.dark .about-welcome,
+.dark .about-subtitle,
+.dark .about-title,
+.dark .about-text {
+  color: #eaf4ff !important; /* very light for strong contrast */
+}
+
+.dark .about-subtitle {
+  opacity: 0.95 !important;
+  color: rgba(234,244,255,0.92) !important;
+}
+
+.dark .about-container {
+  background: transparent !important;
+}
+
+.dark .content-block img {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+/* FAQ and Contact dark-mode readability */
+.dark .faq-title,
+.dark .faq-question,
+.dark .faq-answer,
+.dark .faq-container p,
+.dark .faq-container li {
+  color: var(--text-on-dark) !important;
+}
+
+.dark .faq-question {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  color: var(--text-on-dark) !important;
+}
+
+.dark .get-help,
+.dark .contact-box {
+  background: rgba(255,255,255,0.02) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  color: var(--text-on-dark) !important;
+}
+
+.dark .map-container iframe {
+  filter: contrast(0.9) brightness(0.8) !important;
+}
+
+/* Calendar dark-mode readability */
+.dark .calendar-title,
+.dark .calendar-day,
+.dark .calendar-day-header,
+.dark .calendar-nav-btn,
+.dark .calendar-container,
+.dark .calendar-reminders,
+.dark .reminders-title,
+.dark .reminder-item {
+  color: var(--text-on-dark) !important;
+}
+
+.dark .calendar-container {
+  background: rgba(12,18,30,0.6) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+.dark .calendar-day {
+  background: transparent !important;
+  border-color: rgba(255,255,255,0.03) !important;
+}
+
+.dark .calendar-day.today {
+  background: var(--primary-color) !important;
+  color: #fff !important;
+}
+
+.dark .calendar-reminders {
+  background: rgba(255,255,255,0.02) !important;
+  border: 1px solid rgba(255,255,255,0.03) !important;
+}
+
+.dark .section-title,
+.dark .faq-title {
+  color: var(--text-on-dark) !important;
+}
+
+/* Strong, catch-all dark-mode overrides for problematic components */
+/* These ensure page-level white/transparent surfaces are converted to dark surfaces */
+.dark .faq-section,
+.dark .faq-section * {
+  color: var(--text-on-dark) !important;
+}
+
+.dark .faq-section {
+  background: rgba(6,10,18,0.6) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6) !important;
+}
+
+.dark .faq-question {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--text-on-dark) !important;
+  border-bottom-color: rgba(255,255,255,0.03) !important;
+}
+
+.dark .faq-answer {
+  color: var(--text-on-dark) !important;
+}
+
+.dark .get-help,
+.dark .contact-box,
+.dark .about-container {
+  background: rgba(8,12,22,0.5) !important;
+  color: var(--text-on-dark) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6) !important;
+}
+
+.dark .contact-box h2 { color: var(--text-on-dark) !important; }
+.dark .contact-box ul li, .dark .contact-box li a { color: var(--text-on-dark) !important; }
+
+.dark .calendar-container,
+.dark .calendar-reminders,
+.dark .calendar-day-header,
+.dark .calendar-day,
+.dark .reminders-list,
+.dark .reminder-item {
+  color: var(--text-on-dark) !important;
+}
+
+.dark .calendar-container {
+  background: rgba(8,12,22,0.55) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6) !important;
+}
+
+.dark .calendar-day-header {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--text-on-dark) !important;
+}
+
+.dark .calendar-day {
+  background: transparent !important;
+  color: var(--text-on-dark) !important;
+  border-color: rgba(255,255,255,0.03) !important;
+}
+
+.dark .calendar-day.has-event {
+  background: rgba(124,58,237,0.12) !important; /* purple tint */
+  color: var(--text-on-dark) !important;
+  border-color: rgba(124,58,237,0.16) !important;
+}
+
+.dark .calendar-day.today {
+  background: var(--primary-color) !important;
+  color: #fff !important;
+}
+
+.dark .notification-badge { background: var(--primary-color) !important; }
+
+/* Mobile-specific aside overlay fixes (high specificity to override page CSS) */
+@media (max-width: 900px) {
+  /* Force the lesson aside to be a fixed overlay anchored under the header */
+  body .lessons-aside {
+    position: fixed !important;
+    top: calc(var(--site-header-height, 80px) + var(--main-navigation-height, 48px)) !important;
+    right: 0 !important;
+    width: min(92vw, 360px) !important;
+    height: calc(100vh - calc(var(--site-header-height,80px) + var(--main-navigation-height,48px))) !important;
+    transform: translateX(100%) !important; /* hidden by default (off-canvas) */
+    transition: transform 0.28s ease-in-out !important;
+    z-index: 1500 !important;
+    background: var(--white) !important;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* When body has aside-open, slide the aside into view */
+  body.aside-open .lessons-aside {
+    transform: translateX(0) !important;
+  }
+
+  /* Backdrop covering the page when aside is open */
+  body .aside-backdrop {
+    position: fixed !important;
+    inset: 0 0 0 0 !important;
+    top: calc(var(--site-header-height,80px) + var(--main-navigation-height,48px)) !important;
+    background: rgba(0,0,0,0.48) !important;
+    display: none !important; /* JS toggles body.aside-open to show */
+    z-index: 1400 !important;
+  }
+
+  body.aside-open .aside-backdrop {
+    display: block !important;
+  }
+
+  /* Show button must be above content and visible */
+  .aside-show-btn {
+    position: fixed !important;
+    right: 12px !important;
+    bottom: 18px !important;
+    z-index: 1600 !important;
+    /* Visibility is controlled by JS (inline style) to avoid specificity wars */
+  }
+
+/* Global safeguard: if the button is ever visible on larger screens, ensure it
+   doesn't hide under the main header/navigation. JS still hides it on desktop. */
+.aside-show-btn {
+  z-index: 11001 !important; /* above .site-header z-index:10000 */
+  top: auto !important;
+}
+
+/* Desktop: position the floating show button below the header/navigation
+   by using the runtime CSS variables set by aside-toggle.js. This avoids
+   the button being hidden under the header when displayed on large screens. */
+  @media (min-width: 901px) {
+  .aside-show-btn {
+    position: fixed !important;
+    right: 18px !important;
+    /* place just under header + main nav with an extra gap for clickability */
+    top: calc(var(--site-header-height, 80px) + var(--main-navigation-height, 48px) + 30px) !important;
+    bottom: auto !important;
+    display: flex !important; /* JS controls showing/hiding; ensure layout uses fixed position */
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+  }
+}
+
+  /* Strong final override to prevent page-specific CSS from hiding the button
+     and to make sure it's clickable (above header and Nav). This is loaded last
+     so it wins against rule clashes from lesson.css. */
+  .aside-show-btn {
+    z-index: 11099 !important; /* well above header/nav */
+    pointer-events: auto !important; /* ensure clicks register */
+    left: auto !important; /* prefer right-side placement on desktop */
+  }
+
+  /* Ensure desktop placement wins even if lesson.css contains mobile rules */
+  @media (min-width: 901px) {
+    .aside-show-btn { display: flex !important; }
+  }
+
+
+
+  body.aside-open .aside-show-btn { display: none !important; }
+  .lessons-aside.hidden ~ .aside-show-btn,
+  .aside-show-btn[aria-hidden="false"] { display: flex !important; }
+
+  /*
+    Robust override: ensure the off-canvas direction is to the RIGHT (translateX(100%)).
+    Some page CSS (e.g., `lesson.css`) used left/off-left transforms which caused
+    the aside to overlap header/content unexpectedly. These rules force a consistent
+    right-side off-canvas behavior and keep the header above the aside.
+  */
+  html body .lessons-aside,
+  html body .lessons-aside.hidden {
+    right: 0 !important;
+    left: auto !important;
+    transform: translateX(100%) !important; /* hidden off-canvas to the right */
+    pointer-events: none !important;
+  }
+
+  /* When aside is open, bring it into view and allow interactions */
+  body.aside-open html body .lessons-aside,
+  body.aside-open .lessons-aside {
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+  }
+
+  /* Ensure the backdrop sits under the aside but above page content */
+  html body .aside-backdrop { z-index: 1400 !important; }
+
+
+/* Make reminder list items and their small logos/badges visible in dark mode */
+.dark .reminder-item {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.dark .reminder-item .notification-badge,
+.dark .notification-badge {
+  width: 12px !important;
+  height: 12px !important;
+  background: #ff5722 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Make logo images in the marquee visible on dark backgrounds */
+.dark .logo-track img {
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6)) saturate(1.05) contrast(1.05) !important;
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Event tag and icon dark-mode fixes — SIMPLIFIED */
+.dark .event-tag.high-priority {
+  background: #d32f2f !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+.dark .event-tag.optional {
+  background: #1976d2 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+.dark .event-tag.workshop {
+  background: #388e3c !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+.dark .event-icon.priority {
+  background: #d32f2f !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.dark .event-icon.optional {
+  background: #1976d2 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.dark .event-icon.workshop {
+  background: #388e3c !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* Event text and icon overrides for dark mode to ensure legibility */
+.dark .event-card,
+.dark .event-card * {
+  color: var(--text-on-dark) !important;
+}
+
+.dark .event-title {
+  color: var(--text-on-dark) !important;
+  font-weight: 700 !important;
+}
+
+.dark .event-date {
+  color: rgba(255,255,255,0.78) !important;
+  font-weight: 600 !important;
+}
+
+.dark .event-status {
+  color: var(--text-on-dark) !important;
+  font-weight: 600 !important;
+  margin-top: 0.5rem !important;
+}
+
+/* Ensure SVGs inside event-icon inherit the icon color and are visible */
+.dark .event-icon svg,
+.dark .event-icon svg * {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Slightly brighten the event-card background to contrast text */
+.dark .event-card {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6) !important;
+}
+
+/* Force event icon SVGs to use the event-icon color in dark mode */
+.dark .event-icon svg,
+.dark .event-icon svg * {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 1.2 !important;
+  opacity: 1 !important;
+}
+
+/* Increase contrast on event-tag labels to make them readable on dark backgrounds */
+.dark .event-tag {
+  padding: 0.3rem 0.6rem !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
+}
+
+/* Ensure calendar navigation buttons (prev/next) are visible in dark mode */
+.dark .calendar-nav-btn {
+  background: #333333 !important;
+  color: #ffffff !important;
+  border: 1px solid #555555 !important;
+}
+
+.dark .calendar-nav-btn:hover {
+  background: #444444 !important;
+  color: #ffffff !important;
+}
+
+/* Make sure SVG arrows are white in dark mode */
+.dark .calendar-nav-btn svg,
+.dark .calendar-nav-btn svg *,
+.dark .calendar-nav-btn path {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Calendar button IDs: force visible dark background and white arrows */
+.dark #prev-month,
+.dark #next-month {
+  color: #ffffff !important;
+  background: #333333 !important;
+  border: 1px solid #555555 !important;
+}
+
+.dark #prev-month svg *,
+.dark #next-month svg * {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Make sure the Get Help CTA is highly visible in dark mode */
+.dark .get-help .bt-primary,
+.dark .get-help a.bt-primary {
+  background-color: var(--accent-orange) !important;
+  color: var(--text-on-accent) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important;
+}
+
+.dark .get-help .bt-primary:hover,
+.dark .get-help a.bt-primary:hover {
+  background-color: var(--accent-orange-strong) !important;
+}
+
+/* ------------------------------------------------------------------
+   Override: tighten aside width and shrink floating show button
+   Purpose: make the lessons aside less wide on large screens and make
+   the floating control smaller so it doesn't feel oversized.
+   These rules are intentionally specific and use !important to win
+   against page-level CSS (e.g., lesson.css).
+   ------------------------------------------------------------------ */
+
+/* Cap aside width on desktop while keeping mobile behavior intact */
+.lessons-aside {
+  width: clamp(280px, 20vw, 380px) !important; /* responsive, conservative */
+  max-width: 420px !important;
+  min-width: 260px !important;
+  box-sizing: border-box !important;
+  padding: 0.75rem !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Keep mobile overlay sizing as previously defined */
+@media (max-width: 900px) {
+  body .lessons-aside {
+    width: min(92vw, 360px) !important; /* unchanged for small screens */
+  }
+}
+
+/* Make the floating show button more compact and visually consistent */
+.aside-show-btn {
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  font-size: 1.05rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  background: var(--primary-color) !important;
+  color: var(--white) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35) !important;
+  border: 2px solid rgba(255,255,255,0.06) !important;
+}
+
+/* Slightly reduce top offset on desktop to fit with new compact button */
+@media (min-width: 901px) {
+  .aside-show-btn {
+    right: 18px !important;
+    top: calc(var(--site-header-height, 80px) + var(--main-navigation-height, 48px) + 20px) !important;
+  }
+}
+
+/* When aside is open keep the capped width */
+body.aside-open .lessons-aside {
+  width: clamp(280px, 20vw, 380px) !important;
+}
+
+/* Highest-specificity desktop override: force compact floating button
+   This defeats page-level rules (e.g., lesson.css) that make the button wide.
+   Only applies on larger screens so mobile behavior is preserved. */
+@media (min-width: 901px) {
+  html body .lessons-aside.hidden ~ .aside-show-btn,
+  html body .aside-show-btn,
+  body .main-container .aside-show-btn {
+    display: flex !important;
+    position: fixed !important;
+    right: 18px !important;
+    top: calc(var(--site-header-height,80px) + var(--main-navigation-height,48px) + 20px) !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 1rem !important;
+    gap: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35) !important;
+    z-index: 2147483647 !important; /* ensure above all */
+  }
+
+  /* Shrink icon inside button to match compact size */
+  html body .aside-show-btn svg,
+  body .aside-show-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* Hide the textual label on desktop so the button remains compact. Keep the
+   label visible on mobile (touch-friendly). Also clip overflow to be safe. */
+@media (min-width: 901px) {
+  .aside-show-btn { overflow: hidden !important; }
+  .aside-show-btn .aside-show-label { display: none !important; }
+}
+
+@media (max-width: 900px) {
+  .aside-show-btn .aside-show-label { display: inline-block !important; }
+}
+
+/* Mobile: restore pill-style (wider) show button so mobile keeps the wider touch target
+   while desktop remains compact. This overrides the compact defaults for small screens. */
+@media (max-width: 900px) {
+  .aside-show-btn {
+    left: 12px !important;
+    right: auto !important;
+    top: 92px !important;
+    bottom: auto !important;
+    display: flex !important;
+    width: auto !important;
+    min-width: 56px !important;
+    max-width: none !important;
+    height: 44px !important;
+    padding: 0 10px !important;
+    border-radius: 10px !important;
+    font-size: 0.95rem !important;
+    gap: 8px !important;
+    font-weight: 600 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: var(--shadow) !important;
+  }
+
+  .aside-show-btn svg { width: 18px !important; height: 18px !important; }
+}
+
+/* Force white text on login button in dark mode */
+.dark .login-button,
+.dark .login-button a {
+  color: #ffffff !important;
+}
+
+.dark .login-button:hover,
+.dark .login-button:hover a {
+  color: #ffffff !important;
+}
+
+
+

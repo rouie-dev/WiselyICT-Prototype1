@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preload" as="image" href="assets/icp_campus.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="buttons-and-a-href.css">
+    <link rel="stylesheet" href="Header.css">
+    <style>
+        /* Contact Us button in get-help section - white in both modes */
+        .get-help .bt-primary {
+            background-color: var(--primary-color, #2563eb) !important;
+            color: #ffffff !important;
+        }
+
+        .get-help .bt-primary:hover {
+            background-color: var(--primary-hover, #1d4ed8) !important;
+            color: #ffffff !important;
+        }
+
+        /* Dark mode - keep white text on blue background */
+        .dark .get-help .bt-primary {
+            background-color: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        .dark .get-help .bt-primary:hover {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="main-container header-flex">
+            <div class="logo-area">
+                <img src="assets/icp_logo.png" alt="" class="logo" />
+                <div class="site-title">
+                    <h1>WISELY ICT</h1>
+                    <p class="site-subtitle">Learning Management System</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+                <!-- From Uiverse.io by satyamchaudharydev -->
+                <button class="login-button">
+                    <a href="login.html">Login</a>
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <nav class="main-navigation formal-nav">
+        <div class="main-container">
+            <ul class="nav-list">
+                <li><a href="#About" class="nav-link">About Us</a></li>
+                <li><a href="#Contact" class="nav-link">Contact Us</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="about-section" id="About">
+            <h1 class="about-welcome">Welcome to Wisely ICT</h1>
+            <h3 class="about-subtitle">Web-based Insightful System for Empowering learning of Youth ICT Students</h3>
+            <div class="about-container">
+                <h1 class="about-title">About Us</h1>
+                <p class="about-text">
+                    Our story began with a group of ICT students who shared one goal to create a website that truly
+                    helps both teachers and students.
+
+                <p class="about-text">
+                    This platform was developed to support and improve the academic performance of ICT learners.
+                    It features coding video tutorials, reviewers, and lesson materials for students who missed classes,
+                    allowing them to study at their own pace.
+                </p>
+
+                <p class="about-text">
+                    What started as a simple platform has grown into a tool designed to empower academic learning and
+                    make education more accessible for every ICT student.
+                </p>
+
+            </div>
+        </section>
+
+        <div class="image-section">
+            <div class="image-col">
+                <img src="assets/code2.jpg" alt="Students 1">
+            </div>
+            <div class="image-col">
+                <img src="assets/code3.jpg" alt="Students 2">
+            </div>
+            <div class="image-col">
+                <img src="assets/code4.jpg" alt="Students 3">
+            </div>
+        </div>
+
+        <div class="logo-loop">
+            <div class="logo-track">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+                <img src="assets/icp_logo.png" alt="Logo">
+
+            </div>
+        </div>
+
+        <!-- School Announcements -->
+        <section id="announcements" class="content-section">
+            <h1 class="section-title">School Announcements</h1>
+            <div>
+                <div class="announcement warning">
+                    <div class="announcement-icon">📢</div>
+                    <div class="announcement-content">
+                        <h3>Important: Final Exam Schedule</h3>
+                        <p>Final exams for Grade 12 ICT will be held from December 15-20, 2024. Please check the
+                            detailed schedule in your student portal.</p>
+                        <p class="announcement-date">Posted: November 15, 2024</p>
+                    </div>
+                </div>
+
+                <div class="announcement info">
+                    <div class="announcement-icon">💻</div>
+                    <div class="announcement-content">
+                        <h3>New Programming Workshop Available</h3>
+                        <p>Join our advanced Python programming workshop every Friday at 3:00 PM in Computer Lab 2.
+                            Registration required.</p>
+                        <p class="announcement-date">Posted: November 10, 2024</p>
+                    </div>
+                </div>
+
+                <div class="announcement success">
+                    <div class="announcement-icon">🏆</div>
+                    <div class="announcement-content">
+                        <h3>Coding Competition Results</h3>
+                        <p>Congratulations to all participants in the Inter-School Coding Competition! Results and
+                            certificates are now available.</p>
+                        <p class="announcement-date">Posted: November 8, 2024</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 🌐 EVENT CALENDAR SECTION -->
+        <section id="calendar" class="content-section">
+            <h2 class="section-title">Event Calendar</h2>
+
+            <div class="calendar-wrapper">
+                <!-- 📅 Calendar Box -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 class="calendar-title" id="calendar-month">October 2025</h3>
+                        <div class="calendar-nav">
+                            <button id="prev-month" class="calendar-nav-btn">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                            <button id="next-month" class="calendar-nav-btn">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <div class="calendar-day-header">Sun</div>
+                        <div class="calendar-day-header">Mon</div>
+                        <div class="calendar-day-header">Tue</div>
+                        <div class="calendar-day-header">Wed</div>
+                        <div class="calendar-day-header">Thu</div>
+                        <div class="calendar-day-header">Fri</div>
+                        <div class="calendar-day-header">Sat</div>
+                    </div>
+
+                    <div id="calendar-grid" class="calendar-grid">
+                        <!-- Calendar days generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- 🎉 Upcoming Events Box -->
+                <div class="calendar-reminders">
+                    <h4 class="reminders-title">📅 Upcoming Events</h4>
+                    <div id="reminders-list" class="reminders-list">
+                        <div class="reminder-item">
+                            <span class="notification-badge"></span>
+                            Web Dev Workshop - 2 days remaining
+                        </div>
+                        <div class="reminder-item">
+                            <span class="notification-badge"></span>
+                            Career Fair - 5 days remaining
+                        </div>
+                        <div class="reminder-item">
+                            <span class="notification-badge"></span>
+                            Hackathon 2025 - 10 days remaining
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mission-vision">
+            <h1 class="section-title">Our Mission and Vision</h1>
+            <div class="content-block">
+                <img src="assets/mission.jpg" alt="Mission Image">
+                <div class="Ourmission">
+                    <h1>Our Mission</h1>
+                    <p>
+                        Our mission is to provide a reliable and user-friendly platform that delivers quality ICT
+                        resources, promotes digital literacy, and empowers students, educators, and institutions to
+                        achieve academic excellence.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <img src="assets/vision.jpg" alt="Vision Image">
+                <div class="Ourvision">
+                    <h1>Our Vision</h1>
+                    <p>
+                        Our vision is to promote effective learning through accurate and accessible information that
+                        empowers ICT students to achieve success and excellence.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="faq" class="faq-background">
+            <div class="faq-wrapper">
+                <!-- Left: FAQ Section -->
+                <div class="faq-section">
+                    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <button class="faq-question">What is Wisely ICT LMS?</button>
+                            <div class="faq-answer">
+                                <p>Wisely ICT LMS is an online learning platform designed for ICT students. It offers
+                                    tutorials, quizzes, coding guides, and self-study materials to help you learn
+                                    efficiently and at your own pace.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">How can I access the learning materials?</button>
+                            <div class="faq-answer">
+                                <p>Once you register or log in, you can browse topics through the “Tutorials” or
+                                    “Self-Study” section. Each lesson is organized by category and difficulty level.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">Is Wisely ICT LMS free to use?</button>
+                            <div class="faq-answer">
+                                <p>Yes! Our LMS offers free access to basic lessons, resources, and coding tools.
+                                    Premium plans with advanced tutorials and certifications will be available soon.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">Can I track my learning progress?</button>
+                            <div class="faq-answer">
+                                <p>Absolutely! The platform includes progress tracking features so you can see completed
+                                    lessons, scores, and recommended next steps.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">Who can use this platform?</button>
+                            <div class="faq-answer">
+                                <p>Wisely ICT LMS is built for ICT students, teachers, and tech enthusiasts who want to
+                                    improve their skills and explore career paths in technology.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Get Help box -->
+                <div class="get-help">
+                    <h3>Need Help?</h3>
+                    <p>Click below to contact our support team.</p>
+                    <br>
+                    <a href="#Contact" class="bt-primary">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-container">
+            <h1 class="section-title">Contact Us</h1>
+
+            <!-- Map at the top -->
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d964.2797415458625!2d120.96270203077248!3d14.818579819249958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397ad83e2b6b2df%3A0x50bb3c062b4fd862!2sImmaculate%20Conception%20Polytechnic!5e0!3m2!1sen!2sph!4v1761201693512!5m2!1sen!2sph"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- 3 Contact boxes in a row -->
+            <div class="contact-row" id="Contact">
+                <div class="contact-box">
+                    <h2>Email Us</h2>
+                    <p>If you have any questions or need assistance, feel free to reach out:</p>
+                    <ul>
+                        <li><strong>Email:</strong> <a href="mailto:info@wiselyict.com">info@wiselyict.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="contact-box">
+                    <h2>School Contact</h2>
+                    <p>📍Immaculate Conception Polytechnic</p>
+                    <p>📌Marian Road, Poblacion, Santa Maria, Bulacan</p>
+                    <p>📞(044) 795-9609 | 0906-168-4928</p>
+                </div>
+
+                <div class="contact-box">
+                    <h2>Developers Contact</h2>
+                    <p>📍Immaculate Conception Polytechnic</p>
+                    <p>📌Marian Road, Poblacion, Santa Maria, Bulacan</p>
+                    <p>📞(044) 795-9609 | 0906-168-4928</p>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+        <footer class="site-footer">
+            <div class="main-container">
+                <h3 class="footer-title">Wisely ICT</h3>
+                <p class="footer-subtitle">Web-based Insightful System For Empowering Learning Of Youth ICT Students</p>
+                <div>
+                    <p class="footer-copyright">© 2025 Wisely ICT. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navigation toggle for mobile
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navList = document.querySelector('.nav-list');
+
+        toggleButton.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        const calendarGrid = document.getElementById("calendar-grid");
+        const monthLabel = document.getElementById("calendar-month");
+        const prevBtn = document.getElementById("prev-month");
+        const nextBtn = document.getElementById("next-month");
+
+        let currentDate = new Date();
+
+        // Render calendar for a given month and year
+        function renderCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+
+            // Get first and last days of the month
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+
+            const startDay = firstDay.getDay(); // day of week (0=Sun)
+            const totalDays = lastDay.getDate();
+
+            // Set month label
+            monthLabel.textContent = date.toLocaleString("default", {
+                month: "long",
+                year: "numeric",
+            });
+
+            // Clear previous days
+            calendarGrid.innerHTML = "";
+
+            // Fill in empty boxes before the first day
+            for (let i = 0; i < startDay; i++) {
+                const emptyCell = document.createElement("div");
+                emptyCell.classList.add("calendar-day", "empty");
+                calendarGrid.appendChild(emptyCell);
+            }
+
+            // Fill in actual days
+            for (let day = 1; day <= totalDays; day++) {
+                const dayCell = document.createElement("div");
+                dayCell.classList.add("calendar-day");
+                dayCell.textContent = day;
+
+                // Highlight today
+                const today = new Date();
+                if (
+                    day === today.getDate() &&
+                    month === today.getMonth() &&
+                    year === today.getFullYear()
+                ) {
+                    dayCell.classList.add("today");
+                }
+
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+
+        // Buttons to navigate months
+        prevBtn.addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar(currentDate);
+        });
+
+        nextBtn.addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar(currentDate);
+        });
+
+        // Initial render
+        renderCalendar(currentDate);
+
+
+
+
+
+
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+                faqItems.forEach(other => {
+                    if (other !== item) other.classList.remove('active');
+                });
+            });
+        });
+
+
+
+
+    </script>
+
+    <script>
+        // Theme toggle: toggles .dark on body and persists user preference
+        (function() {
+            const toggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            const storageKey = 'wiselyict-theme';
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    body.classList.add('dark');
+                    toggle.textContent = '☀️';
+                } else {
+                    body.classList.remove('dark');
+                    toggle.textContent = '🌙';
+                }
+            }
+
+            // Init from localStorage or system preference
+            const saved = localStorage.getItem(storageKey);
+            if (saved !== null) {
+                applyTheme(saved === 'dark');
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme(true);
+            }
+
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    const isDark = body.classList.toggle('dark');
+                    localStorage.setItem(storageKey, isDark ? 'dark' : 'light');
+                    applyTheme(isDark);
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        // Force dark mode button visibility
+        function fixButtonDarkMode() {
+            if (document.body.classList.contains('dark')) {
+                // All primary buttons get orange
+                const allButtons = document.querySelectorAll('.bt-primary, .btn-primary');
+                allButtons.forEach(btn => {
+                    btn.style.backgroundColor = '#ff8a00 !important';
+                    btn.style.color = '#ffffff !important';
+                });
+
+                // Get-help section button stays blue and white
+                const getHelpButton = document.querySelector('.get-help .bt-primary');
+                if (getHelpButton) {
+                    getHelpButton.style.backgroundColor = '#2563eb !important';
+                    getHelpButton.style.color = '#ffffff !important';
+                }
+            }
+        }
+
+        // Run on load
+        window.addEventListener('load', fixButtonDarkMode);
+
+        // Watch for theme changes
+        const observer = new MutationObserver(() => {
+            fixButtonDarkMode();
+        });
+
+        observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    </script>
+
+</body>
+
+</html></body>
+
+
+</html>

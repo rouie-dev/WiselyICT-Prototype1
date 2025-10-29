@@ -1,0 +1,1829 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Lessons - ICT Learning System</title>
+    <link rel="preload" as="image" href="assets/icp_campus.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="lesson.css">
+    <link rel="stylesheet" href="buttons-and-a-href.css">
+    <link rel="stylesheet" href="Header.css">
+</head>
+
+<body>
+    <!-- W3Schools-style Aside Navigation -->
+    <aside class="lessons-aside" id="lessonsAside">
+        <div class="aside-content-wrapper">
+            <div class="aside-lessons-section">
+                <div class="aside-header">
+                    <h3 class="aside-category-title" id="asideCategoryTitle">Select Category</h3>
+                    <select class="aside-category-select" id="categorySelect">
+                        <option value="fundamentals">ICT Fundamentals</option>
+                        <option value="hardware">Hardware & Software</option>
+                        <option value="programming">Programming</option>
+                        <option value="web-dev">Web Development</option>
+                        <option value="database">Database</option>
+                        <option value="security">Security</option>
+                    </select>
+                </div>
+
+                <ul class="aside-lesson-list" id="asideLessonList">
+                    <!-- Populated dynamically by JavaScript -->
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <header class="site-header">
+        <div class="main-container header-flex">
+            <div class="logo-area">
+                <img src="assets/icp_logo.png" alt="" class="logo" />
+                <div class="site-title">
+                    <h1>WISELY ICT</h1>
+                    <p class="site-subtitle">Learning Management System</p>
+                </div>
+            </div>
+            <!-- From Uiverse.io by satyamchaudharydev -->
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+                <button class="login-button">
+                    <a href="About Us.html">Log out</a>
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- ✅ Burger menu button inside header-flex -->
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <nav class="main-navigation formal-nav">
+        <div class="main-container">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="lesson.html" class="nav-link">Lessons</a></li>
+                <li><a href="quiz.html" class="nav-link">Quizzes</a></li>
+                <li><a href="forum.html" class="nav-link">Forum</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="main-container">
+        <section class="lessons-section">
+            <h2 class="section-title">Course Lessons</h2>
+
+            <!-- Search Bar and Resources Section -->
+            <div class="resources-section">
+                <div class="dropdown">
+                    <button>
+                        <p>📚 Resources ▼</p>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="loadIframe('https://codepen.io/trending')">CodePen</a>
+                        <a href="#" onclick="loadIframe('https://jsfiddle.net')">JSFiddle</a>
+                        <a href="#"
+                            onclick="loadIframe('https://www.programiz.com/html/online-compiler/')">Programiz</a>
+                        <a href="#" onclick="loadIframe('https://en.wikipedia.org/wiki/HTML')">Wikipedia</a>
+                        <hr>
+                        <a href="https://www.w3schools.com" target="_blank">W3Schools</a>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN Docs</a>
+                        <a href="https://stackblitz.com" target="_blank">StackBlitz</a>
+                    </div>
+                </div>
+
+                <button class="prebuilt-code-btn" onclick="window.location.href='prebuiltcodes.html'">
+                    <i class="fas fa-code"></i> Pre-built Codes
+                </button>
+
+                <div class="main-search-wrapper">
+                    <span class="main-search-icon">🔍</span>
+                    <input type="text" class="main-search-input" id="mainSearchInput" placeholder="Search lessons..."
+                        autocomplete="off" />
+                    <button class="main-search-clear" id="mainSearchClear">✕</button>
+                </div>
+            </div>
+
+            <div class="iframe-container" id="iframeContainer">
+                <button class="close-iframe-btn" onclick="closeIframe()">✕ Close</button>
+                <iframe id="contentFrame" loading="lazy"></iframe>
+            </div>
+
+            <div class="lessons-grid">
+
+                <!-- Lesson 1 -->
+                <div class="lesson-card active" data-category="fundamentals"
+                    data-lesson-group="ICT Fundamentals & Digital Literacy">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-1">1</div>
+                        <h3 class="lesson-title">Introduction to ICT</h3>
+                    </div>
+                    <p class="lesson-description">Introduction to Information and Communication Technology, digital
+                        citizenship, and basic computer operations.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Comprehensive PDF covering ICT basics, digital literacy, and
+                                computer fundamentals.</p>
+                            <div class="pdf-actions">
+                                <a href="path/to/your/lesson1.pdf" target="_blank" class="material-link view-pdf">👁️
+                                    View PDF</a>
+                                <a href="path/to/your/lesson1.pdf" download="ICT_Fundamentals_Lesson1.pdf"
+                                    class="material-link">⬇️ Download PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/v7n7wZhHJj8" title="ICT Fundamentals"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Introduction to ICT and Digital Literacy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ICT Fundamentals -->
+                <div class="lesson-card active" data-category="fundamentals"
+                    data-lesson-group="ICT Fundamentals & Digital Literacy">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">2</div>
+                        <h3 class="lesson-title">ICT Fundamentals</h3>
+                    </div>
+                    <p class="lesson-description">Advanced digital literacy skills, cyber ethics, and digital
+                        transformation.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Advanced topics in digital literacy and ICT applications.
+                            </p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/v7n7wZhHJj8" title="Advanced ICT"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced ICT and Digital Transformation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-card active" data-category="fundamentals"
+                    data-lesson-group="ICT Fundamentals & Digital Literacy">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">3</div>
+                        <h3 class="lesson-title">Digital Literacy</h3>
+                    </div>
+                    <p class="lesson-description">Digital citizenship, online safety, and responsible technology use.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced topics in digital literacy and ICT applications.
+                            </p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/v7n7wZhHJj8" title="Advanced ICT"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced ICT and Digital Transformation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 1.2 -->
+                <div class="lesson-card" data-category="fundamentals">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">2</div>
+                        <h3 class="lesson-title">Computer Basics & Operating Systems</h3>
+                    </div>
+                    <p class="lesson-description">Understanding computer systems, file management, and operating system
+                        fundamentals.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Complete guide to computer basics and OS fundamentals.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/1-NJBXavHCo" title="Computer Basics"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Computer Basics Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computer Basics Part 2 -->
+                <div class="lesson-card" data-category="fundamentals">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">2</div>
+                        <h3 class="lesson-title">Computer Basics & Operating Systems</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced OS features, system utilities, troubleshooting, and
+                        performance optimization.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced operating systems, system management, and
+                                optimization techniques.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/RhHMgkUdhdk" title="Operating Systems"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Understanding Operating Systems in Detail</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 1.3 -->
+                <div class="lesson-card" data-category="fundamentals">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">3</div>
+                        <h3 class="lesson-title">Internet & Networking Basics</h3>
+                    </div>
+                    <p class="lesson-description">Introduction to internet, networking concepts, and online safety.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Internet fundamentals and networking essentials.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/3QhU9jd03a0" title="Internet Basics"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Internet and Networking Introduction</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internet & Networking Part 2 -->
+                <div class="lesson-card" data-category="fundamentals">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">3</div>
+                        <h3 class="lesson-title">Internet & Networking Basics</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Network protocols, IP addressing, DNS, cybersecurity, and safe
+                        browsing practices.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced networking concepts, protocols, and internet
+                                security.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/cNwEVYkx2Kk" title="Network Protocols"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Understanding Network Protocols and Internet Security</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 1.4 -->
+                <div class="lesson-card" data-category="fundamentals">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">4</div>
+                        <h3 class="lesson-title">Digital Communication & Collaboration</h3>
+                    </div>
+                    <p class="lesson-description">Learn about digital communication tools, online collaboration
+                        platforms, and effective digital teamwork.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Comprehensive PDF covering digital communication tools and
+                                collaboration techniques.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/v7n7wZhHJj8" title="Digital Communication"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Digital Communication & Collaboration Tools</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Communication Part 2 -->
+                <div class="lesson-card" data-category="fundamentals">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">4</div>
+                        <h3 class="lesson-title">Digital Communication & Collaboration</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Video conferencing, project management tools, cloud
+                        collaboration, and remote work best practices.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced collaboration tools, remote work strategies, and
+                                digital workspace management.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/AoiAWoiSpTE" title="Remote Collaboration"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Mastering Remote Collaboration and Digital Workspaces</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="lesson-card" data-category="hardware">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">1</div>
+                        <h3 class="lesson-title">Computer Hardware & Software</h3>
+                    </div>
+                    <p class="lesson-description">Understanding computer components, operating systems, and software
+                        applications.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Detailed guide to computer hardware components and software
+                                systems.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/ExxFxD4OSZ0" title="Computer Hardware"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Computer Hardware Components Explained</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computer Hardware Part 2 -->
+                <div class="lesson-card" data-category="hardware">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">1</div>
+                        <h3 class="lesson-title">Computer Hardware & Software</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Input/Output devices, storage devices, and peripheral
+                        management.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced hardware components and peripheral devices guide.
+                            </p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/d86ws7mQYIg" title="Computer Peripherals"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Understanding Computer Peripherals and Storage</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 2.2 -->
+                <div class="lesson-card" data-category="hardware">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">2</div>
+                        <h3 class="lesson-title">Software Installation & Maintenance</h3>
+                    </div>
+                    <p class="lesson-description">Learn how to install, configure, and maintain software applications.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Software management and system maintenance guide.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/9GH9tlDT6-Q" title="Software Installation"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Software Installation and Maintenance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Installation Part 2 -->
+                <div class="lesson-card" data-category="hardware">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">2</div>
+                        <h3 class="lesson-title">Software Installation & Maintenance</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Software updates, driver management, system backups, and
+                        recovery procedures.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced software maintenance, updates, backups, and system
+                                recovery.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/HXjc-QF_bBo" title="System Maintenance"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">System Maintenance and Backup Strategies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 2.3 -->
+                <div class="lesson-card" data-category="hardware">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">3</div>
+                        <h3 class="lesson-title">Hardware Troubleshooting & Repair</h3>
+                    </div>
+                    <p class="lesson-description">Learn to diagnose and fix common hardware problems and perform basic
+                        repairs.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Hardware troubleshooting guide and repair techniques.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/c1gzkBs51kY" title="Hardware Troubleshooting"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Hardware Troubleshooting Guide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hardware Troubleshooting Part 2 -->
+                <div class="lesson-card" data-category="hardware">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">3</div>
+                        <h3 class="lesson-title">Hardware Troubleshooting & Repair</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced diagnostics, component replacement, preventive
+                        maintenance, and warranty management.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced troubleshooting, component upgrades, and preventive
+                                maintenance strategies.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/1Z1p5fFdeVw" title="Advanced Hardware Repair"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced Hardware Repair and Maintenance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 3 -->
+                <div class="lesson-card" data-category="programming">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">1</div>
+                        <h3 class="lesson-title">Programming & Algorithms</h3>
+                    </div>
+                    <p class="lesson-description">Introduction to programming concepts, algorithms, and problem-solving
+                        techniques.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Programming fundamentals, algorithms, and coding best
+                                practices.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/zOjov-2OZ0E" title="Programming Basics"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Programming Fundamentals for Beginners</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programming Part 2 -->
+                <div class="lesson-card" data-category="programming">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">1</div>
+                        <h3 class="lesson-title">Programming & Algorithms</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Data structures, flowcharts, pseudocode, and algorithm
+                        optimization.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced algorithms, data structures, and problem-solving
+                                strategies.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/8hly31xKli0"
+                                    title="Algorithms and Data Structures" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Understanding Algorithms and Data Structures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 3.2 -->
+                <div class="lesson-card" data-category="programming">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">2</div>
+                        <h3 class="lesson-title">Python Programming Basics</h3>
+                    </div>
+                    <p class="lesson-description">Learn Python programming language fundamentals and basic syntax.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Python basics, syntax, and programming concepts.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc" title="Python Programming"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Python Programming Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Python Programming Part 2 -->
+                <div class="lesson-card" data-category="programming">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">2</div>
+                        <h3 class="lesson-title">Python Programming Basics</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Functions, modules, file handling, and object-oriented
+                        programming in Python.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced Python concepts, OOP, modules, and practical
+                                applications.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/rfscVS0vtbw" title="Python OOP"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Object-Oriented Programming in Python</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 3.3 -->
+                <div class="lesson-card" data-category="programming">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-5">3</div>
+                        <h3 class="lesson-title">Data Structures & Problem Solving</h3>
+                    </div>
+                    <p class="lesson-description">Understanding data structures, algorithms, and problem-solving
+                        techniques.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Data structures concepts and algorithm design.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/RBSGKlAvoiM" title="Data Structures"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Data Structures and Algorithms</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Structures Part 2 -->
+                <div class="lesson-card" data-category="programming">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-5">3</div>
+                        <h3 class="lesson-title">Data Structures & Problem Solving</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced data structures (trees, graphs, hash tables), sorting
+                        algorithms, and computational complexity.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced data structures, graph algorithms, and algorithm
+                                analysis.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/B31LgI4Y4DQ" title="Advanced Algorithms"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced Algorithms and Data Structures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 4 -->
+                <div class="lesson-card" data-category="database">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">1</div>
+                        <h3 class="lesson-title">Database Management</h3>
+                    </div>
+                    <p class="lesson-description">Database design principles, SQL queries, and data management systems.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Database concepts, design principles, and SQL fundamentals.
+                            </p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/HXV3zeQKqGY" title="Database Basics"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">SQL and Database Management Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Management Part 2 -->
+                <div class="lesson-card" data-category="database">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">1</div>
+                        <h3 class="lesson-title">Database Management</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced SQL, database security, transactions, indexing, and
+                        performance optimization.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced database concepts, security, optimization, and
+                                transaction management.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/9Pzj7Aj25lw" title="Advanced Database"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced Database Management and Optimization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 4.2 -->
+                <div class="lesson-card" data-category="database">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-1">2</div>
+                        <h3 class="lesson-title">SQL Query Writing</h3>
+                    </div>
+                    <p class="lesson-description">Learn to write SQL queries for data retrieval and manipulation.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">SQL query syntax and best practices.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/7S_tz1z_5bA" title="SQL Tutorial"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">MySQL Tutorial for Beginners</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQL Query Part 2 -->
+                <div class="lesson-card" data-category="database">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-1">2</div>
+                        <h3 class="lesson-title">SQL Query Writing</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Complex queries, JOIN operations, subqueries, stored
+                        procedures, and triggers.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced SQL queries, joins, subqueries, and stored
+                                procedures.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/M-55BmjOuXY" title="Advanced SQL"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced SQL Queries and JOIN Operations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 4.3 -->
+                <div class="lesson-card" data-category="database">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">3</div>
+                        <h3 class="lesson-title">Database Design & Normalization</h3>
+                    </div>
+                    <p class="lesson-description">Understanding database design, relationships, and normalization
+                        techniques.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Database design principles and normalization guide.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/UrYLYV7WSHM" title="Database Design"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Database Design Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Design Part 2 -->
+                <div class="lesson-card" data-category="database">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">3</div>
+                        <h3 class="lesson-title">Database Design & Normalization</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced normalization forms, denormalization, database
+                        refactoring, and NoSQL databases.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced database design, NoSQL concepts, and database
+                                migration strategies.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/qfyynHBFOsM" title="NoSQL Databases"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">NoSQL Databases and Modern Database Design</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 5 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-5">1</div>
+                        <h3 class="lesson-title">Web Development</h3>
+                    </div>
+                    <p class="lesson-description">HTML, CSS, JavaScript, and modern web development practices.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Web technologies, HTML/CSS/JavaScript, and responsive
+                                design.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/UB1O30fR-EE" title="Web Development"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">HTML, CSS & JavaScript Crash Course</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Development Part 2 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-5">1</div>
+                        <h3 class="lesson-title">Web Development</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: DOM manipulation, web APIs, asynchronous JavaScript, and
+                        modern frameworks.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced JavaScript, DOM, APIs, and introduction to
+                                React/Vue frameworks.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/PkZNo7MFNFg" title="Advanced JavaScript"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced JavaScript and Modern Web Development</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 5.2 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-6">2</div>
+                        <h3 class="lesson-title">HTML & CSS Fundamentals</h3>
+                    </div>
+                    <p class="lesson-description">Master the basics of HTML structure and CSS styling.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">HTML tags, elements, and CSS styling guide.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/G3e-cpL7ofc" title="HTML CSS" frameborder="0"
+                                    allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">HTML & CSS Full Course</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTML & CSS Part 2 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-6">2</div>
+                        <h3 class="lesson-title">HTML & CSS Fundamentals</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced CSS layouts (Flexbox, Grid), responsive design,
+                        animations, and CSS preprocessors.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced CSS techniques, Flexbox, Grid, and responsive web
+                                design.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/K2P8xmqZoWQ" title="CSS Grid & Flexbox"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">CSS Grid and Flexbox Complete Guide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 5.3 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-1">3</div>
+                        <h3 class="lesson-title">JavaScript Programming</h3>
+                    </div>
+                    <p class="lesson-description">Learn JavaScript for interactive web applications.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">JavaScript fundamentals and DOM manipulation.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/PkZNo7MFNFg" title="JavaScript"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">JavaScript Programming Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JavaScript Part 2 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-1">3</div>
+                        <h3 class="lesson-title">JavaScript Programming</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: ES6+ features, async/await, Promises, Fetch API, and modern
+                        JavaScript frameworks.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Modern JavaScript (ES6+), async programming, and API
+                                integration.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/NCwa_xi0Uuc" title="Modern JavaScript"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Modern JavaScript ES6+ Complete Guide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 5.4 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">4</div>
+                        <h3 class="lesson-title">Responsive Web Design</h3>
+                    </div>
+                    <p class="lesson-description">Create mobile-friendly responsive websites using modern CSS
+                        techniques.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Responsive design principles and CSS frameworks.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/srvUrASNj0s" title="Responsive Design"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Responsive Web Design Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Design Part 2 -->
+                <div class="lesson-card" data-category="web-dev">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-2">4</div>
+                        <h3 class="lesson-title">Responsive Web Design</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Mobile-first design, CSS frameworks (Bootstrap, Tailwind),
+                        progressive web apps (PWA).</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">CSS frameworks, mobile-first approach, and progressive web
+                                applications.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/5NOzJpZJZf4" title="Bootstrap Framework"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Bootstrap and Modern CSS Frameworks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 6 -->
+                <div class="lesson-card" data-category="security">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-6">1</div>
+                        <h3 class="lesson-title">Network Security & Ethics</h3>
+                    </div>
+                    <p class="lesson-description">Cybersecurity principles, network protection, and digital ethics.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Network security, cybersecurity threats, and digital ethics
+                                guidelines.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/inWWhr5tnEA" title="Cybersecurity"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Cybersecurity Fundamentals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Security Part 2 -->
+                <div class="lesson-card" data-category="security">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-6">1</div>
+                        <h3 class="lesson-title">Network Security & Ethics</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Firewalls, encryption, VPNs, penetration testing, and ethical
+                        hacking principles.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced network security, encryption technologies, and
+                                ethical hacking basics.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/hxSXv9XiXng"
+                                    title="Network Security Advanced" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced Network Security and Encryption</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 6.2 -->
+                <div class="lesson-card" data-category="security">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">2</div>
+                        <h3 class="lesson-title">Cyber Threats & Protection</h3>
+                    </div>
+                    <p class="lesson-description">Understanding common cyber threats and how to protect against them.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Cyber threats, malware, and protection strategies.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/z5nc9MDbvkw" title="Cyber Threats"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Cyber Security Threats</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cyber Threats Part 2 -->
+                <div class="lesson-card" data-category="security">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-3">2</div>
+                        <h3 class="lesson-title">Cyber Threats & Protection</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: Advanced persistent threats (APT), ransomware, social
+                        engineering, and incident response.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">Advanced threats, incident response procedures, and
+                                cybersecurity frameworks.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/lPY4Y8PXnXg" title="Advanced Threats"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Advanced Cyber Threats and Defense Strategies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 6.3 -->
+                <div class="lesson-card" data-category="security">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">3</div>
+                        <h3 class="lesson-title">Data Privacy & Digital Ethics</h3>
+                    </div>
+                    <p class="lesson-description">Learn about data privacy laws, digital ethics, and responsible
+                        technology use.
+                    </p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material</h4>
+                            <p class="material-description">Privacy laws, ethical guidelines, and digital citizenship.
+                            </p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/Kl6eMqBTVjM" title="Digital Ethics"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">Data Privacy and Digital Ethics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Privacy Part 2 -->
+                <div class="lesson-card" data-category="security">
+                    <div class="lesson-header">
+                        <div class="lesson-number lesson-4">3</div>
+                        <h3 class="lesson-title">Data Privacy & Digital Ethics</h3>
+                    </div>
+                    <p class="lesson-description">Part 2: GDPR, data protection regulations, digital rights, AI ethics,
+                        and responsible innovation.</p>
+
+                    <div class="lesson-materials">
+                        <div class="material-card">
+                            <h4 class="material-title">📄 Study Material - Part 2</h4>
+                            <p class="material-description">International privacy laws (GDPR, CCPA), AI ethics, and
+                                responsible technology use.</p>
+                            <div class="pdf-actions"><a href="assets/pdfs/lesson.pdf" target="_blank"
+                                    class="material-link view-pdf"> View PDF</a><a href="assets/pdfs/lesson.pdf"
+                                    download class="material-link"> Download PDF</a></div>
+                        </div>
+
+                        <div class="material-card">
+                            <h4 class="material-title">🎥 Video Tutorial - Part 2</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/Cv0o6qWHaNc" title="GDPR and Privacy"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <p class="video-caption">GDPR, Data Protection, and Digital Rights</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+    <!-- From Uiverse.io by kamehame-ha -->
+    <div class="cards">
+        <div class="card red" onclick="window.location.href='lesson.html'" style="cursor: pointer;">
+            <p class="tip">go back</p>
+            <p class="second-text"></p>
+        </div>
+        <div class="card blue" onclick="window.location.href='prebuiltcodes.html'" style="cursor: pointer;">
+            <p class="tip">copy prebuild codes</p>
+            <p class="second-text">Click to open Code Library</p>
+        </div>
+        <div class="card green" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <p class="tip">back to dashboard</p>
+            <p class="second-text">Return to Dashboard</p>
+        </div>
+    </div>
+
+    <script>
+
+
+        // Toggle Code Editor Dropdown
+        function toggleCodeEditor() {
+            const content = document.querySelector('.code-editor-content');
+            const arrow = document.querySelector('.dropdown-arrow');
+
+            content.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        // Close iframe container
+        function closeIframe() {
+            const container = document.getElementById('iframeContainer');
+            const frame = document.getElementById('contentFrame');
+
+            container.classList.remove('active');
+            container.style.display = 'none';
+            frame.src = ''; // Clear the iframe source
+        }
+
+        // Mobile menu toggle
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navList = document.querySelector('.nav-list');
+
+        toggleButton.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Code editor removed - not used in lesson.html
+        /* 
+        const editor = document.getElementById("editor");
+        const preview = document.getElementById("preview");
+        */
+
+        // Aside navigation management
+        const lessonsAside = document.getElementById('lessonsAside');
+        const asideCategoryTitle = document.getElementById('asideCategoryTitle');
+        const asideLessonList = document.getElementById('asideLessonList');
+        const categorySelect = document.getElementById('categorySelect');
+        const lessonCards = document.querySelectorAll('.lesson-card');
+
+        // Auto-detect all lesson cards and build lessonData dynamically
+        // This allows you to freely add any lesson without updating JavaScript!
+        const lessonData = {};
+
+        lessonCards.forEach((card, index) => {
+            const category = card.dataset.category;
+            const groupTitle = card.dataset.lessonGroup || card.querySelector('.lesson-title')?.textContent.trim();
+
+            // Initialize category array if it doesn't exist
+            if (!lessonData[category]) {
+                lessonData[category] = [];
+            }
+
+            // Check if this group already exists in this category
+            let existingLesson = lessonData[category].find(l => l.title === groupTitle);
+
+            if (existingLesson) {
+                // Add this card to the existing lesson's cards array
+                existingLesson.cards.push(card);
+            } else {
+                // Create new lesson object with cards array
+                const lessonObj = {
+                    id: `${category}-${lessonData[category].length + 1}`,
+                    title: groupTitle,
+                    cards: [card]  // Array of cards with same group
+                };
+                lessonData[category].push(lessonObj);
+            }
+        });
+
+        // Populate aside with lessons for a category
+        function populateAside(category) {
+            const lessons = lessonData[category] || [];
+            asideLessonList.innerHTML = '';
+
+            // Update title based on category
+            const categoryNames = {
+                'fundamentals': 'ICT Fundamentals',
+                'hardware': 'Hardware & Software',
+                'programming': 'Programming',
+                'web-dev': 'Web Development',
+                'database': 'Database',
+                'security': 'Security'
+            };
+            asideCategoryTitle.textContent = categoryNames[category] || category;
+
+            if (lessons.length === 0) {
+                const li = document.createElement('li');
+                li.className = 'aside-lesson-item';
+                li.textContent = 'No lessons available';
+                li.style.cursor = 'default';
+                li.style.opacity = '0.6';
+                asideLessonList.appendChild(li);
+                return;
+            }
+
+            lessons.forEach((lesson, index) => {
+                const li = document.createElement('li');
+                li.className = 'aside-lesson-item';
+                li.textContent = lesson.title;
+                li.dataset.lessonId = lesson.id;
+                li.dataset.category = category;
+
+                // Click handler: show this lesson card in main area
+                li.addEventListener('click', () => {
+                    // Hide all lessons
+                    lessonCards.forEach(c => c.classList.remove('active'));
+
+                    // Show ALL cards for this lesson (handles multiple cards with same title)
+                    if (lesson.cards && lesson.cards.length > 0) {
+                        lesson.cards.forEach(card => {
+                            card.classList.add('active');
+                        });
+                        // Scroll to the first card
+                        lesson.cards[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+
+                    // Update active state in aside
+                    document.querySelectorAll('.aside-lesson-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    li.classList.add('active');
+                });
+
+                asideLessonList.appendChild(li);
+            });
+
+            // Auto-select first lesson
+            if (lessons.length > 0 && asideLessonList.firstChild) {
+                asideLessonList.firstChild.classList.add('active');
+            }
+        }
+
+        // Category Select Dropdown Handler
+        categorySelect.addEventListener('change', function () {
+            const category = this.value;
+
+            // Hide ALL lessons when category changes - user must click sidebar item to show
+            lessonCards.forEach(card => {
+                card.classList.remove('active');
+            });
+
+            // Update aside to show lessons for this category
+            populateAside(category);
+        });
+
+        // Initialize aside with first category - hide all lessons initially
+        populateAside('fundamentals');
+        categorySelect.value = 'fundamentals';
+
+        // Hide all lessons on initial load - user must click sidebar to view
+        lessonCards.forEach(card => {
+            card.classList.remove('active');
+        });
+
+        // Main Search Functionality - Searches ALL lesson cards
+        const mainSearchInput = document.getElementById('mainSearchInput');
+        const mainSearchClear = document.getElementById('mainSearchClear');
+
+        mainSearchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase().trim();
+
+            // Show/hide clear button
+            if (searchTerm.length > 0) {
+                mainSearchClear.classList.add('active');
+            } else {
+                mainSearchClear.classList.remove('active');
+            }
+
+            // If search is empty, restore category filtering
+            if (searchTerm === '') {
+                const activeCategory = categorySelect.value;
+                lessonCards.forEach(card => {
+                    if (card.dataset.category === activeCategory) {
+                        card.classList.add('active');
+                        card.style.display = '';
+                    } else {
+                        card.classList.remove('active');
+                        card.style.display = '';
+                    }
+                });
+                const noResultsMsg = document.getElementById('mainNoResults');
+                if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+                return;
+            }
+
+            // Search through ALL lesson cards (ignore category filtering when searching)
+            let visibleCount = 0;
+            lessonCards.forEach(card => {
+                const title = card.querySelector('.lesson-title')?.textContent.toLowerCase() || '';
+                const description = card.querySelector('.lesson-description')?.textContent.toLowerCase() || '';
+                const materialDesc = card.querySelector('.material-description')?.textContent.toLowerCase() || '';
+
+                const matches = title.includes(searchTerm) ||
+                    description.includes(searchTerm) ||
+                    materialDesc.includes(searchTerm);
+
+                if (matches) {
+                    card.classList.add('active');
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease';
+                    visibleCount++;
+                } else {
+                    card.classList.remove('active');
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show "no results" message if needed
+            const lessonsSection = document.querySelector('.lessons-section');
+            let noResultsMsg = document.getElementById('mainNoResults');
+
+            if (visibleCount === 0) {
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.id = 'mainNoResults';
+                    noResultsMsg.style.cssText = 'text-align: center; padding: 3rem; color: #64748b; font-size: 1.1rem; background: white; border-radius: 12px; margin: 2rem 0;';
+                    noResultsMsg.innerHTML = `
+                        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🔍</div>
+                        <p style="font-weight: 600; margin-bottom: 0.5rem; font-size: 1.3rem;">No lessons found</p>
+                        <p style="font-size: 0.95rem; color: #94a3b8;">Try different keywords or clear the search</p>
+                    `;
+                    lessonsSection.appendChild(noResultsMsg);
+                }
+            } else if (noResultsMsg) {
+                noResultsMsg.remove();
+            }
+        });
+
+        mainSearchClear.addEventListener('click', function () {
+            mainSearchInput.value = '';
+            mainSearchClear.classList.remove('active');
+
+            // Restore category filtering
+            const activeCategory = categorySelect.value;
+            lessonCards.forEach(card => {
+                if (card.dataset.category === activeCategory) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+                card.style.display = '';
+            });
+
+            // Remove no results message
+            const noResultsMsg = document.getElementById('mainNoResults');
+            if (noResultsMsg) {
+                noResultsMsg.remove();
+            }
+
+            mainSearchInput.focus();
+        });
+
+        // Add fade-in animation
+        if (!document.getElementById('searchAnimationStyle')) {
+            const style = document.createElement('style');
+            style.id = 'searchAnimationStyle';
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(-10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+
+        function markLessonViewed(lessonNumber) {
+            const button = event.target;
+            if (!button.classList.contains('viewed')) {
+                button.classList.add('viewed');
+                button.textContent = 'Viewed ✓';
+                button.disabled = true;
+                button.style.cursor = 'not-allowed';
+            }
+        }
+
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropbtn')) {
+                const dropdowns = document.getElementsByClassName("dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        };
+
+        function loadSite(url) {
+            const frameContainer = document.getElementById("iframeContainer");
+            const frame = document.getElementById("contentFrame");
+            const msg = document.getElementById("message");
+
+            frameContainer.style.display = "block"; // show iframe container
+            msg.textContent = "Loading " + url + " ...";
+            frame.src = ""; // clear old
+            frame.src = url;
+
+            let iframeLoaded = false;
+
+            frame.onload = () => {
+                iframeLoaded = true;
+                msg.textContent = "Loaded: " + url;
+            };
+
+            // fallback: open new tab if blocked
+            setTimeout(() => {
+                if (!iframeLoaded) {
+                    msg.textContent = "This site blocked iframe embedding. Opening in new tab...";
+                    frameContainer.style.display = "none";
+                    window.open(url, "_blank");
+                }
+            }, 2000);
+        }
+        function loadIframe(url) {
+            const frame = document.getElementById("contentFrame");
+            const container = document.getElementById("iframeContainer");
+
+            // show the iframe and set source
+            container.style.display = "flex";
+            container.classList.add('active');
+            frame.src = url;
+        }
+        const links = document.querySelectorAll('.dropdown-content a');
+        const frame = document.getElementById('contentFrame');
+        const container = document.getElementById('iframeContainer');
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const type = link.getAttribute('data-type');
+                const url = link.getAttribute('data-url') || link.getAttribute('href');
+
+                if (type === 'iframe') {
+                    e.preventDefault(); // don’t reload
+                    container.style.display = 'flex';
+                    container.classList.add('active');
+                    frame.src = url;
+                } else if (type === 'link') {
+                    // ✅ Correct: open full external link
+                    window.open(url.startsWith('http') ? url : 'https://' + url, '_blank');
+                }
+            });
+        });
+
+
+
+        // Removed code editor sync heights - not used in lesson.html
+        /*
+        // Reuse the editor and preview variables already declared above
+        // const editor = document.getElementById('editor');
+        // const preview = document.getElementById('preview');
+        const codeEditorContainer = document.querySelector('.code-editor-container');
+
+        // compute the desired height (max of both) and apply to both elements
+        function syncHeights() {
+            // allow browser to compute natural heights first
+            editor.style.height = 'auto';
+            preview.style.height = 'auto';
+
+            // compute visible heights (including padding & border)
+            const ed = editor.getBoundingClientRect().height;
+            const pr = preview.getBoundingClientRect().height;
+
+            const target = Math.max(ed, pr, 300); // at least 300px
+
+            editor.style.height = target + 'px';
+            preview.style.height = target + 'px';
+        }
+
+        // run on load
+        window.addEventListener('load', syncHeights);
+
+        // run on resize
+        window.addEventListener('resize', () => {
+            // small debounce for performance
+            clearTimeout(window._syncTimer);
+            window._syncTimer = setTimeout(syncHeights, 80);
+        });
+
+        // run when editor content changes (typing / paste)
+        // contenteditable: listen to input and keyup
+        editor.addEventListener('input', syncHeights);
+        editor.addEventListener('keyup', syncHeights);
+        editor.addEventListener('paste', () => setTimeout(syncHeights, 50));
+
+        // if preview's content may change dynamically (e.g. you write preview HTML into iframe),
+        // call syncHeights() after updating iframe content.
+        */
+
+
+    </script>
+
+    <script>
+        (function () {
+            const toggle = document.getElementById('theme-toggle');
+            const body = document.body; const storageKey = 'wiselyict-theme';
+            function applyTheme(isDark) { if (isDark) { body.classList.add('dark'); toggle.textContent = '☀️'; fixLoginButtonText(); } else { body.classList.remove('dark'); toggle.textContent = '🌙'; fixLoginButtonText(); } }
+            const saved = localStorage.getItem(storageKey);
+            if (saved !== null) applyTheme(saved === 'dark');
+            else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme(true);
+            function fixLoginButtonText() {
+                const loginBtn = document.querySelector('.login-button');
+                const loginBtnLink = document.querySelector('.login-button a');
+                if (body.classList.contains('dark')) {
+                    if (loginBtn) loginBtn.style.color = '#ffffff !important';
+                    if (loginBtnLink) loginBtnLink.style.color = '#ffffff !important';
+                }
+            }
+            if (toggle) toggle.addEventListener('click', () => { const isDark = body.classList.toggle('dark'); localStorage.setItem(storageKey, isDark ? 'dark' : 'light'); applyTheme(isDark); });
+        })();
+    </script>
+    <script>
+        // Force readable select and dropdown text in dark mode
+        (function () {
+            function applyDarkSelect() {
+                if (!document.body.classList.contains('dark')) return;
+
+                // Category select dropdown
+                document.querySelectorAll('.aside-category-select').forEach(sel => {
+                    sel.style.background = '#333333';
+                    sel.style.color = '#ffffff';
+                    sel.style.border = '1px solid #555555';
+                });
+
+                // Dropdown buttons (Resources, etc.)
+                document.querySelectorAll('.dropdown button').forEach(btn => {
+                    btn.style.background = '#333333';
+                    btn.style.color = '#ffffff';
+                    btn.style.border = '1px solid #555555';
+                    const p = btn.querySelector('p');
+                    if (p) p.style.color = '#ffffff';
+                });
+
+                // Dropdown content
+                document.querySelectorAll('.dropdown-content').forEach(content => {
+                    content.style.background = '#2a2a2a';
+                    content.style.border = '1px solid #555555';
+                });
+
+                document.querySelectorAll('.dropdown-content a').forEach(link => {
+                    link.style.color = '#ffffff';
+                    link.style.background = 'transparent';
+                });
+            }
+
+            applyDarkSelect();
+
+            // Re-apply when theme changes
+            const obs = new MutationObserver(() => {
+                applyDarkSelect();
+            });
+            obs.observe(document.body, { attributes: true });
+        })();
+    </script>
+
+    <script src="aside-toggle.js"></script>
+</body>
+
+</html>
